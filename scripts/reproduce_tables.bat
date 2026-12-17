@@ -1,6 +1,6 @@
 @echo off
 rem Reproduce every table and figure of the paper from the saved base-model features, identity-encoder embeddings
-rem and trained 330-parameter modules (README, steps 1-5), then compare the reports with results\reference\.
+rem and trained 330-parameter modules (docs/REPRODUCE.md, steps 1-5), then compare the reports with results\reference\.
 rem Run from the repository root after "call scripts\env_local.bat":
 rem     scripts\reproduce_tables.bat          (about an hour on one GPU)
 rem     scripts\reproduce_tables.bat full     (adds the neighbourhood sweep of the supplementary material, 84 minutes)

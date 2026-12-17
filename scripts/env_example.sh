@@ -3,7 +3,7 @@
 # and load it once in every new terminal:   source scripts/env_local.sh
 # (scripts/env_local.sh is listed in .gitignore, so your own paths are never committed.)
 
-# working folder: data/, base-model checkpoints and features, runs/ (see README, "Folder layout")
+# working folder: data/, base-model checkpoints and features, runs/ (see docs/REPRODUCE.md, "Folder layout")
 export IERL_ROOT="$HOME/ierl_work"
 # original dataset downloads, only read (tools/setup_datasets.py, tools/build_icfg_pedes.py)
 export IERL_RAW_DATA="$IERL_ROOT/raw_datasets"

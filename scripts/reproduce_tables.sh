@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Reproduce every table and figure of the paper from the saved base-model features, identity-encoder embeddings
-# and trained 330-parameter modules (README, steps 1-5), then compare the reports with results/reference/.
+# and trained 330-parameter modules (docs/REPRODUCE.md, steps 1-5), then compare the reports with results/reference/.
 # Run from the repository root after "source scripts/env_local.sh":
 #     bash scripts/reproduce_tables.sh          (about an hour on one GPU)
 #     bash scripts/reproduce_tables.sh full     (adds the neighbourhood sweep of the supplementary material, 84 minutes)

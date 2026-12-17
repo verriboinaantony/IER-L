@@ -1,5 +1,5 @@
 # Arguments of our own RDE run on RSTPReid (the model behind IERL_RDE_RSTP_OURS), as saved by the official RDE
-# code (configs.yaml in the run folder). Only output_dir and root_dir were rewritten to the README's folder layout.
+# code (configs.yaml in the run folder). Only output_dir and root_dir were rewritten to the folder layout of docs/REPRODUCE.md.
 # The official RDE train.py takes command-line options, not this file; the equivalent command, run inside the RDE
 # code folder, is:
 #

@@ -3,7 +3,7 @@ rem Folder settings for IER-L (Windows). Copy this file to scripts\env_local.bat
 rem and run it once in every new terminal:   call scripts\env_local.bat
 rem (scripts\env_local.bat is listed in .gitignore, so your own paths are never committed.)
 
-rem working folder: data\, base-model checkpoints and features, runs\ (see README, "Folder layout")
+rem working folder: data\, base-model checkpoints and features, runs\ (see docs/REPRODUCE.md, "Folder layout")
 set IERL_ROOT=C:\ierl_work
 rem original dataset downloads, only read (tools\setup_datasets.py, tools\build_icfg_pedes.py)
 set IERL_RAW_DATA=%IERL_ROOT%\raw_datasets

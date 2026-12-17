@@ -1,7 +1,7 @@
 """Locations of data, base-model checkpoints, third-party code and results.
 
 Every path in the code is built from these values, so the code itself contains no machine-specific path.
-Set them with environment variables before running anything (see README, "Folder layout"):
+Set them with environment variables before running anything (see docs/REPRODUCE.md, "Folder layout"):
 
     IERL_ROOT       working folder: data/, base-model checkpoints and features, runs/ (results)
     IERL_RAW_DATA   folder with the original dataset downloads (read only; used by tools/setup_datasets.py and
@@ -15,7 +15,7 @@ Set them with environment variables before running anything (see README, "Folder
                     It is also the RSTPReid "RDE" base model in the default runs of ierl.model, ierl.main_experiments,
                     ierl.compare, ierl.fixed_ier and ierl.ablation, and the source of the RDE module that is
                     transferred to ICFG-PEDES. The paper's RSTPReid RDE results use the released checkpoint
-                    ($IERL_ROOT/rde_models/rde_rstp; see README, "Reproducing the paper").
+                    ($IERL_ROOT/rde_models/rde_rstp; see docs/REPRODUCE.md).
 
 """
 import os
