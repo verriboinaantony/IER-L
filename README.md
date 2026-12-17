@@ -86,5 +86,5 @@ The trained identity encoders and 330-parameter modules will be released with th
 
 ## License
 
-MIT (see `LICENSE`). The base-model code and checkpoints (IRRA, RDE, APTM) and the datasets keep their own licenses
+MIT (see [LICENSE.md](LICENSE.md)). The base-model code and checkpoints (IRRA, RDE, APTM) and the datasets keep their own licenses
 and terms of use.
