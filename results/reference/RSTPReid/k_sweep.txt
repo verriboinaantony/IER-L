@@ -1,0 +1,81 @@
+
+######## IRRA  ($IERL_ROOT/irra_rstp_model)
+  matcher alone  R1/R2/R5/mAP 60.20 / 69.75 / 81.45 / 47.18
+  reid_sorter        K_NB= 8 K_TOP= 8 dropout=0.0  R1  58.95  R2  62.20  R5  68.80  mAP  62.58   (1.8 min)
+  reid_sorter        K_NB= 4 K_TOP= 8 dropout=0.0  R1  58.90  R2  61.05  R5  66.80  mAP  62.97   (3.4 min)
+  reid_sorter        K_NB=16 K_TOP= 8 dropout=0.5  R1  59.85  R2  62.75  R5  70.20  mAP  61.69   (5.5 min)
+  reid_sorter        K_NB= 8 K_TOP= 4 dropout=0.0  R1  59.15  R2  62.40  R5  68.05  mAP  62.58   (7.1 min)
+  reid_sorter        K_NB= 8 K_TOP=16 dropout=0.5  R1  59.35  R2  62.65  R5  69.65  mAP  62.27   (9.3 min)
+  reid_sorter_seed1  K_NB= 8 K_TOP= 8 dropout=0.0  R1  59.55  R2  62.10  R5  68.95  mAP  62.79   (11.1 min)
+  reid_sorter_seed1  K_NB= 4 K_TOP= 8 dropout=0.5  R1  58.80  R2  62.90  R5  68.50  mAP  63.07   (12.7 min)
+  reid_sorter_seed1  K_NB=16 K_TOP= 8 dropout=0.0  R1  59.80  R2  61.85  R5  69.20  mAP  61.80   (14.8 min)
+  reid_sorter_seed1  K_NB= 8 K_TOP= 4 dropout=0.0  R1  59.45  R2  62.10  R5  68.10  mAP  62.76   (16.4 min)
+  reid_sorter_seed1  K_NB= 8 K_TOP=16 dropout=0.0  R1  59.15  R2  62.50  R5  68.90  mAP  62.63   (18.6 min)
+  reid_sorter_seed2  K_NB= 8 K_TOP= 8 dropout=0.0  R1  59.35  R2  62.55  R5  68.70  mAP  62.72   (20.4 min)
+  reid_sorter_seed2  K_NB= 4 K_TOP= 8 dropout=0.5  R1  59.10  R2  62.45  R5  68.40  mAP  63.05   (21.9 min)
+  reid_sorter_seed2  K_NB=16 K_TOP= 8 dropout=0.0  R1  59.75  R2  62.20  R5  69.55  mAP  61.87   (24.1 min)
+  reid_sorter_seed2  K_NB= 8 K_TOP= 4 dropout=0.0  R1  59.25  R2  62.65  R5  68.05  mAP  62.64   (25.7 min)
+  reid_sorter_seed2  K_NB= 8 K_TOP=16 dropout=0.5  R1  59.15  R2  62.70  R5  70.00  mAP  62.31   (27.9 min)
+
+######## RDE  ($IERL_ROOT/rde_models/rde_rstp)
+  matcher alone  R1/R2/R5/mAP 65.05 / 74.25 / 84.20 / 50.85
+  reid_sorter        K_NB= 8 K_TOP= 8 dropout=0.5  R1  65.80  R2  69.45  R5  75.70  mAP  67.05   (29.7 min)
+  reid_sorter        K_NB= 4 K_TOP= 8 dropout=0.5  R1  65.50  R2  68.70  R5  74.30  mAP  67.35   (31.3 min)
+  reid_sorter        K_NB=16 K_TOP= 8 dropout=0.5  R1  65.80  R2  68.80  R5  75.85  mAP  66.13   (33.5 min)
+  reid_sorter        K_NB= 8 K_TOP= 4 dropout=0.0  R1  66.00  R2  68.75  R5  74.40  mAP  67.22   (35.0 min)
+  reid_sorter        K_NB= 8 K_TOP=16 dropout=0.5  R1  66.25  R2  69.60  R5  75.95  mAP  67.07   (37.2 min)
+  reid_sorter_seed1  K_NB= 8 K_TOP= 8 dropout=0.5  R1  65.35  R2  69.30  R5  76.10  mAP  67.01   (39.0 min)
+  reid_sorter_seed1  K_NB= 4 K_TOP= 8 dropout=0.0  R1  65.40  R2  68.10  R5  73.20  mAP  67.54   (40.6 min)
+  reid_sorter_seed1  K_NB=16 K_TOP= 8 dropout=0.5  R1  65.55  R2  69.00  R5  76.20  mAP  66.27   (42.8 min)
+  reid_sorter_seed1  K_NB= 8 K_TOP= 4 dropout=0.0  R1  65.45  R2  69.05  R5  74.20  mAP  67.26   (44.4 min)
+  reid_sorter_seed1  K_NB= 8 K_TOP=16 dropout=0.5  R1  65.55  R2  69.80  R5  76.15  mAP  66.99   (46.6 min)
+  reid_sorter_seed2  K_NB= 8 K_TOP= 8 dropout=0.5  R1  65.95  R2  69.30  R5  76.00  mAP  66.99   (48.4 min)
+  reid_sorter_seed2  K_NB= 4 K_TOP= 8 dropout=0.0  R1  65.70  R2  68.60  R5  72.90  mAP  67.61   (50.0 min)
+  reid_sorter_seed2  K_NB=16 K_TOP= 8 dropout=0.5  R1  65.65  R2  69.00  R5  75.75  mAP  66.37   (52.1 min)
+  reid_sorter_seed2  K_NB= 8 K_TOP= 4 dropout=0.0  R1  65.65  R2  68.75  R5  74.55  mAP  67.20   (53.8 min)
+  reid_sorter_seed2  K_NB= 8 K_TOP=16 dropout=0.5  R1  66.00  R2  69.20  R5  76.40  mAP  67.05   (55.9 min)
+
+######## APTM  ($IERL_ROOT/aptm_models/ft_rstp)
+  matcher alone  R1/R2/R5/mAP 66.45 / 75.40 / 85.60 / 50.64
+  reid_sorter        K_NB= 8 K_TOP= 8 dropout=0.0  R1  68.45  R2  70.75  R5  77.55  mAP  69.12   (57.7 min)
+  reid_sorter        K_NB= 4 K_TOP= 8 dropout=0.0  R1  68.75  R2  70.30  R5  75.70  mAP  69.73   (59.3 min)
+  reid_sorter        K_NB=16 K_TOP= 8 dropout=0.0  R1  68.20  R2  70.70  R5  78.35  mAP  67.93   (61.5 min)
+  reid_sorter        K_NB= 8 K_TOP= 4 dropout=0.0  R1  68.60  R2  71.35  R5  78.15  mAP  68.75   (63.1 min)
+  reid_sorter        K_NB= 8 K_TOP=16 dropout=0.5  R1  68.75  R2  71.35  R5  78.30  mAP  69.04   (65.3 min)
+  reid_sorter_seed1  K_NB= 8 K_TOP= 8 dropout=0.0  R1  68.05  R2  70.55  R5  77.05  mAP  69.08   (67.0 min)
+  reid_sorter_seed1  K_NB= 4 K_TOP= 8 dropout=0.0  R1  68.80  R2  70.35  R5  75.65  mAP  69.88   (68.7 min)
+  reid_sorter_seed1  K_NB=16 K_TOP= 8 dropout=0.0  R1  67.80  R2  70.75  R5  78.30  mAP  67.88   (70.9 min)
+  reid_sorter_seed1  K_NB= 8 K_TOP= 4 dropout=0.0  R1  68.35  R2  70.30  R5  76.85  mAP  68.88   (72.5 min)
+  reid_sorter_seed1  K_NB= 8 K_TOP=16 dropout=0.5  R1  68.60  R2  70.60  R5  77.60  mAP  69.01   (74.7 min)
+  reid_sorter_seed2  K_NB= 8 K_TOP= 8 dropout=0.0  R1  68.05  R2  71.00  R5  77.65  mAP  68.99   (76.4 min)
+  reid_sorter_seed2  K_NB= 4 K_TOP= 8 dropout=0.0  R1  68.95  R2  71.05  R5  75.80  mAP  69.82   (78.0 min)
+  reid_sorter_seed2  K_NB=16 K_TOP= 8 dropout=0.0  R1  68.45  R2  71.55  R5  77.65  mAP  67.84   (80.2 min)
+  reid_sorter_seed2  K_NB= 8 K_TOP= 4 dropout=0.0  R1  68.65  R2  71.40  R5  78.20  mAP  68.70   (81.8 min)
+  reid_sorter_seed2  K_NB= 8 K_TOP=16 dropout=0.0  R1  68.35  R2  71.25  R5  77.80  mAP  69.00   (84.0 min)
+
+################ SUMMARY: IER-L (mAP mode), RSTPReid test, official protocol, mean over 3 seeds ################
+matcher K_NB K_TOP       R1     R2     R5    mAP   (std of mAP)
+IRRA      8     8    59.28  62.28  68.82  62.70   (0.11)  <- paper setting
+IRRA      4     8    58.93  62.13  67.90  63.03   (0.05)
+IRRA     16     8    59.80  62.27  69.65  61.79   (0.09)
+IRRA      8     4    59.28  62.38  68.07  62.66   (0.09)
+IRRA      8    16    59.22  62.62  69.52  62.40   (0.20)
+
+RDE       8     8    65.70  69.35  75.93  67.02   (0.03)  <- paper setting
+RDE       4     8    65.53  68.47  73.47  67.50   (0.13)
+RDE      16     8    65.67  68.93  75.93  66.25   (0.12)
+RDE       8     4    65.70  68.85  74.38  67.23   (0.03)
+RDE       8    16    65.93  69.53  76.17  67.04   (0.04)
+
+APTM      8     8    68.18  70.77  77.42  69.07   (0.07)  <- paper setting
+APTM      4     8    68.83  70.57  75.72  69.81   (0.08)
+APTM     16     8    68.15  71.00  78.10  67.88   (0.04)
+APTM      8     4    68.53  71.02  77.73  68.78   (0.09)
+APTM      8    16    68.57  71.07  77.90  69.02   (0.02)
+
+SELF-CHECK (paper setting K=8/8 against the paper tables, tolerance 0.05):
+  IRRA   ours 59.28 / 62.28 / 68.82 / 62.70   paper 59.28 / 62.28 / 68.82 / 62.70   OK
+  RDE    ours 65.70 / 69.35 / 75.93 / 67.02   paper 65.70 / 69.35 / 75.93 / 67.02   OK
+  APTM   ours 68.18 / 70.77 / 77.42 / 69.07   paper 68.18 / 70.77 / 77.42 / 69.07   OK
+
+(time 84.0 min)

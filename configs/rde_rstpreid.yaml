@@ -1,0 +1,68 @@
+# Arguments of our own RDE run on RSTPReid (the model behind IERL_RDE_RSTP_OURS), as saved by the official RDE
+# code (configs.yaml in the run folder). Only output_dir and root_dir were rewritten to the README's folder layout.
+# The official RDE train.py takes command-line options, not this file; the equivalent command, run inside the RDE
+# code folder, is:
+#
+#   python train.py --name RDE_random --dataset_name RSTPReid --root_dir $IERL_ROOT/data --output_dir $IERL_ROOT/runs
+#       --loss_names TAL+sr0.3_tau0.015_margin0.1_n0.0 --noisy_rate 0.0 --select_ratio 0.3 --tau 0.015 --margin 0.1
+#       --img_aug --txt_aug --batch_size 64 --num_epoch 60 --sampler random --val_dataset val --num_workers 0
+#
+# Every other value below is the RDE default. --val_dataset val makes RDE keep the checkpoint with the best
+# VALIDATION Rank-1 (its default selects on the test split). num_workers 0 is needed on Windows.
+#
+alpha: 0.9
+batch_size: 64
+beta: 0.999
+bias_lr_factor: 2.0
+cmt_depth: 4
+dataset_name: RSTPReid
+distributed: false
+eval_period: 1
+gamma: 0.1
+img_aug: true
+img_size: !!python/tuple
+- 384
+- 128
+local_rank: 0
+log_period: 100
+loss_names: TAL+sr0.3_tau0.015_margin0.1_n0.0
+lr: 1.0e-05
+lr_factor: 5.0
+lrscheduler: cosine
+margin: 0.1
+masked_token_rate: 0.8
+masked_token_unchanged_rate: 0.1
+milestones: !!python/tuple
+- 20
+- 50
+momentum: 0.9
+name: RDE_random
+noisy_file: ''
+noisy_rate: 0.0
+num_epoch: 60
+num_instance: 4
+num_workers: 0
+optimizer: Adam
+output_dir: $IERL_ROOT/runs/RSTPReid/<time stamp>_RDE_random_TAL+sr0.3_tau0.015_margin0.1_n0.0
+power: 0.9
+pretrain_choice: ViT-B/16
+resume: false
+resume_ckpt_file: ''
+root_dir: $IERL_ROOT/data
+sampler: random
+select_ratio: 0.3
+stride_size: 16
+target_lr: 0
+tau: 0.015
+temperature: 0.02
+test_batch_size: 512
+text_length: 77
+training: true
+txt_aug: true
+val_dataset: val
+vocab_size: 49408
+warmup_epochs: 5
+warmup_factor: 0.1
+warmup_method: linear
+weight_decay: 4.0e-05
+weight_decay_bias: 0.0

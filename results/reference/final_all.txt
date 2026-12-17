@@ -1,0 +1,329 @@
+================ E1 + E2 + E4 on RSTPReid ================
+RSTPReid; sorter seeds: reid_sorter, reid_sorter_seed1, reid_sorter_seed2
+
+######## IRRA ########
+  --- sorter reid_sorter: settings chosen on VAL: QE=(4, 1.0, 0.1)  k-reciprocal=(10, 3, 0.5)  BCF=(30, 3, 4)  fixed IER=(4, 1.0, 0.1, 4, 1.0, 0.1)  IER-L balanced=(0.8, 1.0)
+      balanced mode on VAL (cross-validated): strength 0.8 + diverse head if unsure < 1.0   VAL R1  45.90  R5  61.50  R10  65.25  mAP  43.42
+    TEST official  plain           R1  60.20  R5  81.45  R10  88.20  mAP  47.18
+    TEST official  QE              R1  60.25  R5  75.95  R10  82.55  mAP  57.60
+    TEST official  k-reciprocal    R1  59.20  R5  69.50  R10  76.65  mAP  60.09
+    TEST official  BCF             R1  61.40  R5  77.45  R10  86.95  mAP  53.62
+    TEST official  fixed IER       R1  60.05  R5  74.70  R10  82.20  mAP  59.25
+    TEST official  IER-L           R1  58.95  R5  68.80  R10  79.05  mAP  62.58
+    TEST official  IER-L balanced  R1  60.10  R5  79.55  R10  83.45  mAP  58.21
+    IER-L balanced  vs plain : R1 +64/-66 p=0.930 | R5 +62/-100 p=0.004 | mAP diff 95% [+10.35, +11.67]
+    IER-L balanced  vs BCF   : R1 +100/-126 p=0.096 | R5 +123/-81 p=0.004 | mAP diff 95% [+3.74, +5.39]
+    IER-L           vs plain : R1 +58/-83 p=0.043 | R5 +8/-261 p=0.000 | mAP diff 95% [+14.56, +16.23]
+    IER-L           vs BCF   : R1 +86/-135 p=0.001 | R5 +31/-204 p=0.000 | mAP diff 95% [+8.06, +9.88]
+  --- sorter reid_sorter_seed1: settings chosen on VAL: QE=(4, 1.0, 0.1)  k-reciprocal=(10, 3, 0.5)  BCF=(30, 3, 4)  fixed IER=(4, 1.0, 0.1, 4, 1.0, 0.1)  IER-L balanced=(0.7, 1.0)
+      balanced mode on VAL (cross-validated): strength 0.7 + diverse head if unsure < 1.0   VAL R1  45.30  R5  62.50  R10  66.10  mAP  42.28
+    TEST official  plain           R1  60.20  R5  81.45  R10  88.20  mAP  47.18
+    TEST official  QE              R1  60.25  R5  75.95  R10  82.30  mAP  57.50
+    TEST official  k-reciprocal    R1  58.85  R5  69.80  R10  76.55  mAP  59.96
+    TEST official  BCF             R1  61.85  R5  77.60  R10  86.85  mAP  53.66
+    TEST official  fixed IER       R1  60.55  R5  74.40  R10  82.20  mAP  59.35
+    TEST official  IER-L           R1  59.55  R5  68.95  R10  79.45  mAP  62.79
+    TEST official  IER-L balanced  R1  60.25  R5  79.05  R10  83.95  mAP  57.40
+    IER-L balanced  vs plain : R1 +65/-64 p=1.000 | R5 +53/-101 p=0.000 | mAP diff 95% [+9.54, +10.87]
+    IER-L balanced  vs BCF   : R1 +100/-132 p=0.042 | R5 +108/-79 p=0.040 | mAP diff 95% [+2.88, +4.58]
+    IER-L           vs plain : R1 +63/-76 p=0.309 | R5 +12/-262 p=0.000 | mAP diff 95% [+14.80, +16.45]
+    IER-L           vs BCF   : R1 +95/-141 p=0.003 | R5 +33/-206 p=0.000 | mAP diff 95% [+8.23, +10.05]
+  --- sorter reid_sorter_seed2: settings chosen on VAL: QE=(4, 1.0, 0.05)  k-reciprocal=(10, 3, 0.5)  BCF=(30, 3, 4)  fixed IER=(4, 1.0, 0.1, 4, 0.5, 0.1)  IER-L balanced=(0.7, 0.5)
+      balanced mode on VAL (cross-validated): strength 0.7 + diverse head if unsure < 0.5   VAL R1  45.45  R5  60.05  R10  65.15  mAP  44.76
+    TEST official  plain           R1  60.20  R5  81.45  R10  88.20  mAP  47.18
+    TEST official  QE              R1  59.80  R5  75.10  R10  82.30  mAP  58.59
+    TEST official  k-reciprocal    R1  59.55  R5  70.05  R10  76.50  mAP  60.21
+    TEST official  BCF             R1  61.85  R5  77.60  R10  86.80  mAP  53.65
+    TEST official  fixed IER       R1  60.65  R5  74.90  R10  82.95  mAP  58.81
+    TEST official  IER-L           R1  59.35  R5  68.70  R10  79.55  mAP  62.72
+    TEST official  IER-L balanced  R1  60.05  R5  75.55  R10  83.00  mAP  59.62
+    IER-L balanced  vs plain : R1 +64/-67 p=0.861 | R5 +34/-152 p=0.000 | mAP diff 95% [+11.75, +13.11]
+    IER-L balanced  vs BCF   : R1 +99/-135 p=0.022 | R5 +78/-119 p=0.004 | mAP diff 95% [+5.14, +6.80]
+    IER-L           vs plain : R1 +58/-75 p=0.165 | R5 +8/-263 p=0.000 | mAP diff 95% [+14.73, +16.35]
+    IER-L           vs BCF   : R1 +86/-136 p=0.001 | R5 +26/-204 p=0.000 | mAP diff 95% [+8.20, +9.97]
+
+######## RDE ########
+  --- sorter reid_sorter: settings chosen on VAL: QE=(8, 1.0, 0.02)  k-reciprocal=(10, 3, 0.7)  BCF=(16, 1, 2)  fixed IER=(4, 1.0, 0.05, 4, 1.0, 0.02)  IER-L balanced=(0.6, 1.0)
+      balanced mode on VAL (cross-validated): strength 0.6 + diverse head if unsure < 1.0   VAL R1  48.30  R5  63.35  R10  68.85  mAP  45.34
+    TEST official  plain           R1  63.30  R5  83.75  R10  89.55  mAP  50.58
+    TEST official  QE              R1  63.70  R5  76.05  R10  83.45  mAP  62.63
+    TEST official  k-reciprocal    R1  64.70  R5  76.45  R10  84.10  mAP  60.95
+    TEST official  BCF             R1  65.10  R5  82.20  R10  89.45  mAP  53.37
+    TEST official  fixed IER       R1  64.05  R5  75.60  R10  83.80  mAP  63.68
+    TEST official  IER-L           R1  64.75  R5  72.75  R10  82.20  mAP  66.38
+    TEST official  IER-L balanced  R1  64.90  R5  82.70  R10  86.15  mAP  59.62
+    IER-L balanced  vs plain : R1 +64/-32 p=0.001 | R5 +45/-66 p=0.057 | mAP diff 95% [+8.43, +9.64]
+    IER-L balanced  vs BCF   : R1 +87/-91 p=0.822 | R5 +77/-67 p=0.453 | mAP diff 95% [+5.53, +6.94]
+    IER-L           vs plain : R1 +82/-53 p=0.016 | R5 +8/-228 p=0.000 | mAP diff 95% [+14.98, +16.61]
+    IER-L           vs BCF   : R1 +94/-101 p=0.668 | R5 +19/-208 p=0.000 | mAP diff 95% [+12.14, +13.87]
+  --- sorter reid_sorter_seed1: settings chosen on VAL: QE=(8, 1.0, 0.02)  k-reciprocal=(10, 3, 0.5)  BCF=(16, 1, 2)  fixed IER=(4, 0.7, 0.1, 4, 1.0, 0.02)  IER-L balanced=(0.4, 1.0)
+      balanced mode on VAL (cross-validated): strength 0.4 + diverse head if unsure < 1.0   VAL R1  47.95  R5  66.15  R10  69.90  mAP  42.51
+    TEST official  plain           R1  63.30  R5  83.75  R10  89.55  mAP  50.58
+    TEST official  QE              R1  63.85  R5  76.00  R10  83.25  mAP  62.80
+    TEST official  k-reciprocal    R1  63.15  R5  73.95  R10  80.75  mAP  63.13
+    TEST official  BCF             R1  65.00  R5  82.05  R10  89.45  mAP  53.45
+    TEST official  fixed IER       R1  63.75  R5  75.55  R10  83.45  mAP  63.93
+    TEST official  IER-L           R1  64.80  R5  72.75  R10  82.05  mAP  66.50
+    TEST official  IER-L balanced  R1  64.25  R5  84.25  R10  87.55  mAP  55.61
+    IER-L balanced  vs plain : R1 +48/-29 p=0.040 | R5 +51/-41 p=0.348 | mAP diff 95% [+4.51, +5.57]
+    IER-L balanced  vs BCF   : R1 +79/-94 p=0.287 | R5 +85/-41 p=0.000 | mAP diff 95% [+1.47, +2.87]
+    IER-L           vs plain : R1 +85/-55 p=0.014 | R5 +8/-228 p=0.000 | mAP diff 95% [+15.09, +16.73]
+    IER-L           vs BCF   : R1 +96/-100 p=0.830 | R5 +14/-200 p=0.000 | mAP diff 95% [+12.18, +13.89]
+  --- sorter reid_sorter_seed2: settings chosen on VAL: QE=(8, 1.0, 0.02)  k-reciprocal=(10, 3, 0.7)  BCF=(16, 1, 2)  fixed IER=(4, 0.7, 0.1, 4, 1.0, 0.02)  IER-L balanced=(0.4, 1.0)
+      balanced mode on VAL (cross-validated): strength 0.4 + diverse head if unsure < 1.0   VAL R1  48.45  R5  66.30  R10  69.65  mAP  42.65
+    TEST official  plain           R1  63.30  R5  83.75  R10  89.55  mAP  50.58
+    TEST official  QE              R1  63.70  R5  76.30  R10  83.85  mAP  62.84
+    TEST official  k-reciprocal    R1  64.45  R5  76.75  R10  84.60  mAP  61.04
+    TEST official  BCF             R1  65.15  R5  82.20  R10  89.45  mAP  53.43
+    TEST official  fixed IER       R1  63.75  R5  75.90  R10  83.25  mAP  63.91
+    TEST official  IER-L           R1  64.75  R5  73.10  R10  82.40  mAP  66.51
+    TEST official  IER-L balanced  R1  64.70  R5  84.30  R10  87.40  mAP  55.55
+    IER-L balanced  vs plain : R1 +54/-26 p=0.002 | R5 +50/-39 p=0.289 | mAP diff 95% [+4.48, +5.48]
+    IER-L balanced  vs BCF   : R1 +83/-92 p=0.545 | R5 +85/-43 p=0.000 | mAP diff 95% [+1.47, +2.81]
+    IER-L           vs plain : R1 +82/-53 p=0.016 | R5 +6/-219 p=0.000 | mAP diff 95% [+15.11, +16.75]
+    IER-L           vs BCF   : R1 +92/-100 p=0.614 | R5 +13/-195 p=0.000 | mAP diff 95% [+12.17, +13.90]
+
+######## APTM ########
+  --- sorter reid_sorter: settings chosen on VAL: QE=(8, 1.0, 0.05)  k-reciprocal=(10, 3, 0.3)  BCF=(16, 2, 4)  fixed IER=(4, 1.0, 0.05, 4, 1.0, 0.1)  IER-L balanced=(0.7, 1.0)
+      balanced mode on VAL (cross-validated): strength 0.7 + diverse head if unsure < 1.0   VAL R1  48.35  R5  64.75  R10  68.45  mAP  45.53
+    TEST official  plain           R1  66.45  R5  85.60  R10  90.60  mAP  50.64
+    TEST official  QE              R1  67.75  R5  82.00  R10  88.25  mAP  65.12
+    TEST official  k-reciprocal    R1  67.30  R5  76.25  R10  81.70  mAP  66.66
+    TEST official  BCF             R1  68.95  R5  84.30  R10  90.40  mAP  54.28
+    TEST official  fixed IER       R1  68.35  R5  80.10  R10  87.05  mAP  66.51
+    TEST official  IER-L           R1  68.45  R5  77.55  R10  84.95  mAP  69.12
+    TEST official  IER-L balanced  R1  68.55  R5  84.85  R10  88.55  mAP  64.63
+    IER-L balanced  vs plain : R1 +60/-18 p=0.000 | R5 +48/-63 p=0.184 | mAP diff 95% [+13.23, +14.67]
+    IER-L balanced  vs BCF   : R1 +66/-74 p=0.554 | R5 +75/-64 p=0.396 | mAP diff 95% [+9.58, +11.07]
+    IER-L           vs plain : R1 +76/-36 p=0.000 | R5 +33/-194 p=0.000 | mAP diff 95% [+17.58, +19.35]
+    IER-L           vs BCF   : R1 +71/-81 p=0.466 | R5 +40/-175 p=0.000 | mAP diff 95% [+13.90, +15.73]
+  --- sorter reid_sorter_seed1: settings chosen on VAL: QE=(8, 1.0, 0.05)  k-reciprocal=(10, 3, 0.3)  BCF=(16, 2, 4)  fixed IER=(4, 1.0, 0.05, 4, 1.0, 0.1)  IER-L balanced=(0.6, 1.0)
+      balanced mode on VAL (cross-validated): strength 0.6 + diverse head if unsure < 1.0   VAL R1  47.80  R5  65.55  R10  68.80  mAP  44.27
+    TEST official  plain           R1  66.45  R5  85.60  R10  90.60  mAP  50.64
+    TEST official  QE              R1  67.85  R5  82.10  R10  88.15  mAP  65.21
+    TEST official  k-reciprocal    R1  68.25  R5  76.40  R10  82.10  mAP  66.66
+    TEST official  BCF             R1  69.30  R5  84.55  R10  90.40  mAP  54.25
+    TEST official  fixed IER       R1  68.60  R5  80.10  R10  87.45  mAP  66.63
+    TEST official  IER-L           R1  68.05  R5  77.05  R10  85.15  mAP  69.08
+    TEST official  IER-L balanced  R1  68.45  R5  85.90  R10  89.30  mAP  62.80
+    IER-L balanced  vs plain : R1 +58/-18 p=0.000 | R5 +47/-41 p=0.594 | mAP diff 95% [+11.49, +12.81]
+    IER-L balanced  vs BCF   : R1 +59/-76 p=0.168 | R5 +73/-46 p=0.017 | mAP diff 95% [+7.82, +9.24]
+    IER-L           vs plain : R1 +77/-45 p=0.005 | R5 +31/-202 p=0.000 | mAP diff 95% [+17.51, +19.31]
+    IER-L           vs BCF   : R1 +67/-92 p=0.057 | R5 +33/-183 p=0.000 | mAP diff 95% [+13.89, +15.73]
+  --- sorter reid_sorter_seed2: settings chosen on VAL: QE=(8, 1.0, 0.05)  k-reciprocal=(10, 3, 0.3)  BCF=(16, 2, 4)  fixed IER=(4, 1.0, 0.05, 4, 1.0, 0.1)  IER-L balanced=(0.6, 0.5)
+      balanced mode on VAL (cross-validated): strength 0.6 + diverse head if unsure < 0.5   VAL R1  47.90  R5  64.80  R10  68.45  mAP  45.23
+    TEST official  plain           R1  66.45  R5  85.60  R10  90.60  mAP  50.64
+    TEST official  QE              R1  68.00  R5  82.00  R10  88.50  mAP  65.31
+    TEST official  k-reciprocal    R1  67.80  R5  76.25  R10  81.55  mAP  66.59
+    TEST official  BCF             R1  68.75  R5  84.35  R10  90.40  mAP  54.25
+    TEST official  fixed IER       R1  68.40  R5  80.20  R10  87.30  mAP  66.74
+    TEST official  IER-L           R1  68.05  R5  77.65  R10  85.65  mAP  68.99
+    TEST official  IER-L balanced  R1  68.50  R5  84.15  R10  89.30  mAP  63.53
+    IER-L balanced  vs plain : R1 +54/-13 p=0.000 | R5 +34/-63 p=0.004 | mAP diff 95% [+12.22, +13.52]
+    IER-L balanced  vs BCF   : R1 +66/-71 p=0.733 | R5 +53/-57 p=0.775 | mAP diff 95% [+8.59, +9.99]
+    IER-L           vs plain : R1 +81/-49 p=0.006 | R5 +30/-189 p=0.000 | mAP diff 95% [+17.46, +19.22]
+    IER-L           vs BCF   : R1 +77/-91 p=0.316 | R5 +37/-171 p=0.000 | mAP diff 95% [+13.83, +15.63]
+
+================ E1 + E2 + E3 + E4 on ICFG-PEDES ================
+ICFG sorter seeds found: reid_sorter, reid_sorter_seed1
+
+######## IRRA on ICFG-PEDES, ICFG sorter reid_sorter + RSTPReid module/settings reid_sorter ########
+  QE=(4, 1.0, 0.1)  BCF=(30, 3, 4)  fixed IER=(4, 1.0, 0.1, 4, 1.0, 0.1)  IER-L balanced=(0.8, 1.0)  (k-reciprocal left out: too large)
+    TEST official  plain           R1  63.75  R5  80.28  R10  86.04  mAP  38.44
+    TEST official  QE              R1  65.23  R5  75.36  R10  79.19  mAP  54.69
+    TEST official  BCF             R1  65.43  R5  77.24  R10  83.47  mAP  41.48
+    TEST official  fixed IER       R1  65.48  R5  74.53  R10  78.85  mAP  55.09
+    TEST official  IER-L           R1  65.64  R5  71.82  R10  76.25  mAP  57.37
+    TEST official  IER-L balanced  R1  65.74  R5  78.68  R10  80.08  mAP  54.36
+    IER-L balanced  vs plain : R1 +959/-564 p=0.000 | R5 +451/-769 p=0.000 | mAP diff 95% [+15.70, +16.13]
+    IER-L balanced  vs BCF   : R1 +906/-845 p=0.152 | R5 +859/-573 p=0.000 | mAP diff 95% [+12.68, +13.07]
+    IER-L           vs plain : R1 +1022/-647 p=0.000 | R5 +132/-1811 p=0.000 | mAP diff 95% [+18.70, +19.17]
+    IER-L           vs BCF   : R1 +932/-891 p=0.349 | R5 +297/-1372 p=0.000 | mAP diff 95% [+15.68, +16.11]
+    fair test, source removed        R1/R5/mAP: plain 57.3/74.5/36.2  QE 58.9/69.2/51.1  BCF 58.9/71.4/39.1  fixed IER 59.4/68.5/51.7  IER-L 59.9/65.9/54.3  IER-L balanced 60.0/73.4/51.3
+    fair test, source CAMERA removed R1/R5/mAP: plain 48.2/66.4/31.3  QE 49.8/60.6/43.7  BCF 49.4/62.4/34.1  fixed IER 50.5/59.8/44.6  IER-L 50.9/57.0/47.7  IER-L balanced 50.8/65.2/44.4
+
+######## RDE on ICFG-PEDES, ICFG sorter reid_sorter + RSTPReid module/settings reid_sorter ########
+  QE=(8, 1.0, 0.02)  BCF=(16, 1, 2)  fixed IER=(4, 1.0, 0.05, 4, 1.0, 0.02)  IER-L balanced=(0.6, 1.0)  (k-reciprocal left out: too large)
+    TEST official  plain           R1  68.05  R5  82.59  R10  87.56  mAP  40.51
+    TEST official  QE              R1  68.54  R5  76.33  R10  80.51  mAP  57.80
+    TEST official  BCF             R1  68.37  R5  81.83  R10  87.27  mAP  41.27
+    TEST official  fixed IER       R1  68.76  R5  75.93  R10  80.25  mAP  57.79
+    TEST official  IER-L           R1  68.93  R5  74.59  R10  78.64  mAP  59.80
+    TEST official  IER-L balanced  R1  69.27  R5  82.56  R10  84.07  mAP  54.14
+    IER-L balanced  vs plain : R1 +614/-373 p=0.000 | R5 +422/-428 p=0.864 | mAP diff 95% [+13.45, +13.81]
+    IER-L balanced  vs BCF   : R1 +873/-695 p=0.000 | R5 +613/-467 p=0.000 | mAP diff 95% [+12.70, +13.04]
+    IER-L           vs plain : R1 +745/-570 p=0.000 | R5 +97/-1685 p=0.000 | mAP diff 95% [+19.06, +19.51]
+    IER-L           vs BCF   : R1 +907/-795 p=0.007 | R5 +145/-1581 p=0.000 | mAP diff 95% [+18.31, +18.75]
+    fair test, source removed        R1/R5/mAP: plain 61.4/76.7/38.1  QE 61.9/70.2/53.9  BCF 61.1/75.9/38.8  fixed IER 62.2/70.0/54.2  IER-L 62.8/68.6/56.6  IER-L balanced 62.9/77.4/51.0
+    fair test, source CAMERA removed R1/R5/mAP: plain 52.1/68.5/33.1  QE 52.6/61.5/46.6  BCF 51.4/67.2/33.6  fixed IER 53.0/61.3/47.1  IER-L 53.8/59.7/50.0  IER-L balanced 53.7/69.5/44.4
+
+######## IRRA on ICFG-PEDES, ICFG sorter reid_sorter_seed1 + RSTPReid module/settings reid_sorter_seed1 ########
+  QE=(4, 1.0, 0.1)  BCF=(30, 3, 4)  fixed IER=(4, 1.0, 0.1, 4, 1.0, 0.1)  IER-L balanced=(0.7, 1.0)  (k-reciprocal left out: too large)
+    TEST official  plain           R1  63.75  R5  80.28  R10  86.04  mAP  38.44
+    TEST official  QE              R1  65.22  R5  75.45  R10  79.26  mAP  54.65
+    TEST official  BCF             R1  65.39  R5  77.32  R10  83.55  mAP  41.48
+    TEST official  fixed IER       R1  65.48  R5  74.60  R10  78.95  mAP  55.04
+    TEST official  IER-L           R1  65.64  R5  71.54  R10  76.16  mAP  57.45
+    TEST official  IER-L balanced  R1  65.80  R5  79.50  R10  81.00  mAP  53.28
+    IER-L balanced  vs plain : R1 +921/-514 p=0.000 | R5 +481/-636 p=0.000 | mAP diff 95% [+14.63, +15.03]
+    IER-L balanced  vs BCF   : R1 +892/-811 p=0.053 | R5 +925/-492 p=0.000 | mAP diff 95% [+11.61, +11.98]
+    IER-L           vs plain : R1 +1020/-644 p=0.000 | R5 +132/-1867 p=0.000 | mAP diff 95% [+18.78, +19.24]
+    IER-L           vs BCF   : R1 +943/-893 p=0.253 | R5 +273/-1420 p=0.000 | mAP diff 95% [+15.76, +16.19]
+    fair test, source removed        R1/R5/mAP: plain 57.3/74.5/36.2  QE 59.0/69.2/51.1  BCF 58.8/71.5/39.1  fixed IER 59.4/68.5/51.7  IER-L 60.0/65.7/54.4  IER-L balanced 59.9/74.3/50.3
+    fair test, source CAMERA removed R1/R5/mAP: plain 48.2/66.4/31.3  QE 49.8/60.5/43.7  BCF 49.4/62.5/34.1  fixed IER 50.4/59.6/44.6  IER-L 50.9/56.8/47.7  IER-L balanced 50.7/66.3/43.5
+
+######## RDE on ICFG-PEDES, ICFG sorter reid_sorter_seed1 + RSTPReid module/settings reid_sorter_seed1 ########
+  QE=(8, 1.0, 0.02)  BCF=(16, 1, 2)  fixed IER=(4, 0.7, 0.1, 4, 1.0, 0.02)  IER-L balanced=(0.4, 1.0)  (k-reciprocal left out: too large)
+    TEST official  plain           R1  68.05  R5  82.59  R10  87.56  mAP  40.51
+    TEST official  QE              R1  68.57  R5  76.43  R10  80.63  mAP  57.76
+    TEST official  BCF             R1  68.43  R5  81.71  R10  87.26  mAP  41.27
+    TEST official  fixed IER       R1  68.71  R5  76.06  R10  80.13  mAP  58.12
+    TEST official  IER-L           R1  69.08  R5  74.59  R10  78.63  mAP  59.85
+    TEST official  IER-L balanced  R1  69.23  R5  84.16  R10  85.76  mAP  49.93
+    IER-L balanced  vs plain : R1 +509/-275 p=0.000 | R5 +545/-234 p=0.000 | mAP diff 95% [+9.29, +9.57]
+    IER-L balanced  vs BCF   : R1 +834/-675 p=0.000 | R5 +772/-285 p=0.000 | mAP diff 95% [+8.53, +8.80]
+    IER-L           vs plain : R1 +751/-547 p=0.000 | R5 +92/-1680 p=0.000 | mAP diff 95% [+19.11, +19.56]
+    IER-L           vs BCF   : R1 +923/-794 p=0.002 | R5 +155/-1567 p=0.000 | mAP diff 95% [+18.36, +18.79]
+    fair test, source removed        R1/R5/mAP: plain 61.4/76.7/38.1  QE 62.0/70.3/53.9  BCF 61.1/75.7/38.8  fixed IER 62.3/69.9/54.4  IER-L 62.9/68.5/56.7  IER-L balanced 62.8/79.0/47.0
+    fair test, source CAMERA removed R1/R5/mAP: plain 52.1/68.5/33.1  QE 52.7/61.6/46.5  BCF 51.4/67.2/33.6  fixed IER 52.9/61.1/47.2  IER-L 53.7/59.8/50.0  IER-L balanced 53.5/71.4/40.7
+
+
+######################################## FINAL REPORT ########################################
+
+E1  MAIN TABLE -- RSTPReid TEST, official protocol, mean +- std over sorter seeds
+  IRRA   plain           R1  60.20 +- 0.00   R5  81.45 +- 0.00   R10  88.20 +- 0.00   mAP  47.18 +- 0.00
+  IRRA   QE              R1  60.10 +- 0.26   R5  75.67 +- 0.49   R10  82.38 +- 0.14   mAP  57.90 +- 0.60
+  IRRA   k-reciprocal    R1  59.20 +- 0.35   R5  69.78 +- 0.28   R10  76.57 +- 0.08   mAP  60.08 +- 0.13
+  IRRA   BCF             R1  61.70 +- 0.26   R5  77.55 +- 0.09   R10  86.87 +- 0.08   mAP  53.64 +- 0.02
+  IRRA   fixed IER       R1  60.42 +- 0.32   R5  74.67 +- 0.25   R10  82.45 +- 0.43   mAP  59.14 +- 0.29
+  IRRA   IER-L           R1  59.28 +- 0.31   R5  68.82 +- 0.13   R10  79.35 +- 0.26   mAP  62.70 +- 0.11
+  IRRA   IER-L balanced  R1  60.13 +- 0.10   R5  78.05 +- 2.18   R10  83.47 +- 0.48   mAP  58.41 +- 1.12
+
+  RDE    plain           R1  63.30 +- 0.00   R5  83.75 +- 0.00   R10  89.55 +- 0.00   mAP  50.58 +- 0.00
+  RDE    QE              R1  63.75 +- 0.09   R5  76.12 +- 0.16   R10  83.52 +- 0.31   mAP  62.76 +- 0.11
+  RDE    k-reciprocal    R1  64.10 +- 0.83   R5  75.72 +- 1.54   R10  83.15 +- 2.09   mAP  61.70 +- 1.24
+  RDE    BCF             R1  65.08 +- 0.08   R5  82.15 +- 0.09   R10  89.45 +- 0.00   mAP  53.41 +- 0.04
+  RDE    fixed IER       R1  63.85 +- 0.17   R5  75.68 +- 0.19   R10  83.50 +- 0.28   mAP  63.84 +- 0.14
+  RDE    IER-L           R1  64.77 +- 0.03   R5  72.87 +- 0.20   R10  82.22 +- 0.18   mAP  66.47 +- 0.07
+  RDE    IER-L balanced  R1  64.62 +- 0.33   R5  83.75 +- 0.91   R10  87.03 +- 0.77   mAP  56.93 +- 2.33
+
+  APTM   plain           R1  66.45 +- 0.00   R5  85.60 +- 0.00   R10  90.60 +- 0.00   mAP  50.64 +- 0.00
+  APTM   QE              R1  67.87 +- 0.13   R5  82.03 +- 0.06   R10  88.30 +- 0.18   mAP  65.21 +- 0.09
+  APTM   k-reciprocal    R1  67.78 +- 0.48   R5  76.30 +- 0.09   R10  81.78 +- 0.28   mAP  66.64 +- 0.04
+  APTM   BCF             R1  69.00 +- 0.28   R5  84.40 +- 0.13   R10  90.40 +- 0.00   mAP  54.26 +- 0.02
+  APTM   fixed IER       R1  68.45 +- 0.13   R5  80.13 +- 0.06   R10  87.27 +- 0.20   mAP  66.63 +- 0.11
+  APTM   IER-L           R1  68.18 +- 0.23   R5  77.42 +- 0.32   R10  85.25 +- 0.36   mAP  69.07 +- 0.07
+  APTM   IER-L balanced  R1  68.50 +- 0.05   R5  84.97 +- 0.88   R10  89.05 +- 0.43   mAP  63.65 +- 0.92
+
+E1  balanced mode chosen on VAL (per sorter seed): IRRA s0: strength 0.8 + diverse head if unsure < 1.0; IRRA s1: strength 0.7 + diverse head if unsure < 1.0; IRRA s2: strength 0.7 + diverse head if unsure < 0.5; RDE s0: strength 0.6 + diverse head if unsure < 1.0; RDE s1: strength 0.4 + diverse head if unsure < 1.0; RDE s2: strength 0.4 + diverse head if unsure < 1.0; APTM s0: strength 0.7 + diverse head if unsure < 1.0; APTM s1: strength 0.6 + diverse head if unsure < 1.0; APTM s2: strength 0.6 + diverse head if unsure < 0.5
+
+E1  fair tests on RSTPReid (descriptions whose person has a photo from another camera), mean over seeds
+  IRRA   source removed        R1/R5/mAP: plain 48.8/72.4/41.2  QE 48.2/65.7/48.7  BCF 50.0/67.8/46.1  fixed IER 48.1/64.4/50.3  IER-L 48.8/58.1/53.0  IER-L balanced 48.8/68.2/49.7
+  IRRA   source CAMERA removed R1/R5/mAP: plain 44.4/67.8/39.4  QE 44.1/60.9/45.6  BCF 45.5/63.1/43.4  fixed IER 44.3/60.0/47.4  IER-L 44.8/54.0/49.5  IER-L balanced 44.7/64.3/46.6
+  RDE    source removed        R1/R5/mAP: plain 52.7/74.3/44.8  QE 53.0/65.5/53.9  BCF 53.1/72.8/47.1  fixed IER 53.3/64.5/55.0  IER-L 53.5/61.6/56.9  IER-L balanced 53.8/74.4/49.1
+  RDE    source CAMERA removed R1/R5/mAP: plain 48.8/70.1/42.9  QE 49.2/61.7/50.8  BCF 49.0/68.7/44.9  fixed IER 49.6/60.9/52.0  IER-L 50.2/58.3/53.7  IER-L balanced 50.3/70.8/46.6
+  APTM   source removed        R1/R5/mAP: plain 55.4/76.2/44.5  QE 55.9/71.7/55.8  BCF 56.7/75.1/47.2  fixed IER 57.8/70.4/58.0  IER-L 56.7/65.6/58.9  IER-L balanced 56.6/76.0/54.5
+  APTM   source CAMERA removed R1/R5/mAP: plain 51.3/72.2/42.7  QE 51.9/67.5/52.6  BCF 53.2/71.6/45.3  fixed IER 53.5/66.7/54.8  IER-L 52.4/61.6/55.0  IER-L balanced 52.3/72.0/51.6
+
+E1 + E3  MAIN TABLE -- ICFG-PEDES TEST, official protocol, mean +- std over ICFG sorter seeds (no tuning on ICFG)
+  IRRA   plain           R1  63.75 +- 0.00   R5  80.28 +- 0.00   R10  86.04 +- 0.00   mAP  38.44 +- 0.00   (seeds: 2)
+  IRRA   QE              R1  65.22 +- 0.01   R5  75.41 +- 0.07   R10  79.23 +- 0.05   mAP  54.67 +- 0.03   (seeds: 2)
+  IRRA   BCF             R1  65.41 +- 0.03   R5  77.28 +- 0.06   R10  83.51 +- 0.05   mAP  41.48 +- 0.01   (seeds: 2)
+  IRRA   fixed IER       R1  65.48 +- 0.00   R5  74.57 +- 0.05   R10  78.90 +- 0.07   mAP  55.07 +- 0.04   (seeds: 2)
+  IRRA   IER-L           R1  65.64 +- 0.00   R5  71.68 +- 0.20   R10  76.20 +- 0.06   mAP  57.41 +- 0.05   (seeds: 2)
+  IRRA   IER-L balanced  R1  65.77 +- 0.04   R5  79.09 +- 0.58   R10  80.54 +- 0.65   mAP  53.82 +- 0.76   (seeds: 2)
+
+  RDE    plain           R1  68.05 +- 0.00   R5  82.59 +- 0.00   R10  87.56 +- 0.00   mAP  40.51 +- 0.00   (seeds: 2)
+  RDE    QE              R1  68.55 +- 0.02   R5  76.38 +- 0.07   R10  80.57 +- 0.09   mAP  57.78 +- 0.03   (seeds: 2)
+  RDE    BCF             R1  68.40 +- 0.04   R5  81.77 +- 0.09   R10  87.26 +- 0.01   mAP  41.27 +- 0.00   (seeds: 2)
+  RDE    fixed IER       R1  68.74 +- 0.04   R5  76.00 +- 0.10   R10  80.19 +- 0.09   mAP  57.95 +- 0.23   (seeds: 2)
+  RDE    IER-L           R1  69.01 +- 0.10   R5  74.59 +- 0.00   R10  78.64 +- 0.01   mAP  59.82 +- 0.03   (seeds: 2)
+  RDE    IER-L balanced  R1  69.25 +- 0.02   R5  83.36 +- 1.13   R10  84.92 +- 1.19   mAP  52.03 +- 2.97   (seeds: 2)
+
+E1  fair tests on ICFG-PEDES, mean over ICFG sorter seeds
+  IRRA   source removed        R1/R5/mAP: plain 57.3/74.5/36.2  QE 59.0/69.2/51.1  BCF 58.9/71.4/39.1  fixed IER 59.4/68.5/51.7  IER-L 59.9/65.8/54.3  IER-L balanced 60.0/73.8/50.8
+  IRRA   source CAMERA removed R1/R5/mAP: plain 48.2/66.4/31.3  QE 49.8/60.6/43.7  BCF 49.4/62.5/34.1  fixed IER 50.4/59.7/44.6  IER-L 50.9/56.9/47.7  IER-L balanced 50.8/65.8/43.9
+  RDE    source removed        R1/R5/mAP: plain 61.4/76.7/38.1  QE 61.9/70.3/53.9  BCF 61.1/75.8/38.8  fixed IER 62.3/69.9/54.3  IER-L 62.9/68.6/56.6  IER-L balanced 62.9/78.2/49.0
+  RDE    source CAMERA removed R1/R5/mAP: plain 52.1/68.5/33.1  QE 52.6/61.5/46.6  BCF 51.4/67.2/33.6  fixed IER 53.0/61.2/47.2  IER-L 53.7/59.8/50.0  IER-L balanced 53.6/70.4/42.6
+
+E2  SHORTCUT CONTROL: source photo removed vs one random OTHER photo of the same person removed (mean of 3 random draws). GAP = extra loss when the SOURCE photo is the one removed.
+
+  IRRA on RSTPReid (mean over sorter seeds)
+    method           R1: all / source removed / random other removed (drop src, drop rnd, GAP) | mAP: all / src / rnd (GAP)
+    plain            R1  60.2 /  49.0 /  58.0  (-11.2, - 2.3, GAP  9.0) | mAP  47.2 /  41.4 /  46.8  (GAP  5.4)
+    BCF              R1  61.7 /  50.3 /  59.1  (-11.4, - 2.6, GAP  8.7) | mAP  53.6 /  46.5 /  52.2  (GAP  5.7)
+    IER-L            R1  59.3 /  49.0 /  56.9  (-10.3, - 2.4, GAP  7.9) | mAP  62.7 /  53.3 /  60.2  (GAP  6.9)
+    IER-L balanced   R1  60.1 /  49.0 /  57.5  (-11.1, - 2.6, GAP  8.5) | mAP  58.4 /  49.9 /  56.3  (GAP  6.4)
+
+  RDE on RSTPReid (mean over sorter seeds)
+    method           R1: all / source removed / random other removed (drop src, drop rnd, GAP) | mAP: all / src / rnd (GAP)
+    plain            R1  63.3 /  52.3 /  61.4  (-11.0, - 1.9, GAP  9.2) | mAP  50.6 /  44.8 /  50.3  (GAP  5.5)
+    BCF              R1  65.1 /  53.2 /  62.9  (-11.9, - 2.2, GAP  9.7) | mAP  53.4 /  47.2 /  53.2  (GAP  6.0)
+    IER-L            R1  64.8 /  53.4 /  62.3  (-11.4, - 2.5, GAP  8.9) | mAP  66.5 /  56.8 /  64.2  (GAP  7.4)
+    IER-L balanced   R1  64.6 /  53.5 /  62.3  (-11.1, - 2.3, GAP  8.8) | mAP  56.9 /  49.1 /  55.5  (GAP  6.4)
+
+  APTM on RSTPReid (mean over sorter seeds)
+    method           R1: all / source removed / random other removed (drop src, drop rnd, GAP) | mAP: all / src / rnd (GAP)
+    plain            R1  66.5 /  55.8 /  64.4  (-10.7, - 2.0, GAP  8.6) | mAP  50.6 /  44.9 /  50.4  (GAP  5.5)
+    BCF              R1  69.0 /  57.0 /  66.8  (-12.0, - 2.2, GAP  9.8) | mAP  54.3 /  47.7 /  53.9  (GAP  6.1)
+    IER-L            R1  68.2 /  57.2 /  65.5  (-11.0, - 2.6, GAP  8.4) | mAP  69.1 /  59.4 /  66.3  (GAP  6.9)
+    IER-L balanced   R1  68.5 /  57.0 /  66.0  (-11.5, - 2.5, GAP  9.0) | mAP  63.7 /  55.0 /  61.8  (GAP  6.8)
+
+  IRRA on ICFG-PEDES (first sorter seed)
+    method           R1: all / source removed / random other removed (drop src, drop rnd, GAP) | mAP: all / src / rnd (GAP)
+    plain            R1  63.7 /  57.2 /  63.4  (- 6.5, - 0.3, GAP  6.2) | mAP  38.4 /  36.1 /  38.1  (GAP  2.0)
+    BCF              R1  65.4 /  58.9 /  65.0  (- 6.6, - 0.4, GAP  6.1) | mAP  41.5 /  39.1 /  41.3  (GAP  2.1)
+    IER-L            R1  65.6 /  59.9 /  65.2  (- 5.8, - 0.4, GAP  5.4) | mAP  57.4 /  54.3 /  57.1  (GAP  2.9)
+    IER-L balanced   R1  65.7 /  60.0 /  65.4  (- 5.8, - 0.4, GAP  5.4) | mAP  54.4 /  51.2 /  54.0  (GAP  2.8)
+
+  RDE on ICFG-PEDES (first sorter seed)
+    method           R1: all / source removed / random other removed (drop src, drop rnd, GAP) | mAP: all / src / rnd (GAP)
+    plain            R1  68.1 /  61.3 /  67.7  (- 6.7, - 0.3, GAP  6.4) | mAP  40.5 /  38.1 /  40.2  (GAP  2.1)
+    BCF              R1  68.4 /  61.1 /  68.0  (- 7.3, - 0.4, GAP  6.9) | mAP  41.3 /  38.8 /  41.0  (GAP  2.2)
+    IER-L            R1  68.9 /  62.8 /  68.6  (- 6.1, - 0.3, GAP  5.8) | mAP  59.8 /  56.6 /  59.6  (GAP  3.0)
+    IER-L balanced   R1  69.3 /  62.9 /  68.9  (- 6.4, - 0.3, GAP  6.0) | mAP  54.1 /  51.0 /  53.8  (GAP  2.8)
+
+E4  COST (GPU time for scoring/re-ranking only; best of 3 runs; matcher features are computed the same way for every method)
+
+  IRRA on RSTPReid (2000 descriptions x 1000 photos)
+    plain (matcher scores)                                                 0.000 ms per description
+    gallery prep: photo-photo sims + look-alikes (once per gallery)          0.2 ms in total
+    QE                                                                     0.000 ms per description
+    k-reciprocal                                                           0.058 ms per description
+    BCF (incl. reverse ranks)                                              0.016 ms per description
+    fixed IER                                                              0.014 ms per description
+    IER-L                                                                  0.024 ms per description
+    IER-L balanced                                                         0.037 ms per description
+    IER-L learned parameters: 330  (plus the identity encoder = CLIP ViT-B/16 image encoder, run once per gallery photo, offline)
+
+  RDE on RSTPReid (2000 descriptions x 1000 photos)
+    plain (matcher scores)                                                 0.000 ms per description
+    gallery prep: photo-photo sims + look-alikes (once per gallery)          0.5 ms in total
+    QE                                                                     0.000 ms per description
+    k-reciprocal                                                           0.106 ms per description
+    BCF (incl. reverse ranks)                                              0.017 ms per description
+    fixed IER                                                              0.014 ms per description
+    IER-L                                                                  0.025 ms per description
+    IER-L balanced                                                         0.034 ms per description
+    IER-L learned parameters: 330  (plus the identity encoder = CLIP ViT-B/16 image encoder, run once per gallery photo, offline)
+
+  APTM on RSTPReid (2000 descriptions x 1000 photos)
+    gallery prep: photo-photo sims + look-alikes (once per gallery)          0.4 ms in total
+    QE                                                                     0.000 ms per description
+    k-reciprocal                                                           0.106 ms per description
+    BCF (incl. reverse ranks)                                              0.017 ms per description
+    fixed IER                                                              0.014 ms per description
+    IER-L                                                                  0.024 ms per description
+    IER-L balanced                                                         0.035 ms per description
+    IER-L learned parameters: 330  (plus the identity encoder = CLIP ViT-B/16 image encoder, run once per gallery photo, offline)
+
+  ICFG-PEDES (chunked, summed over chunks) (19848 descriptions x 19848 photos)
+    gallery prep: photo-photo sims + look-alikes (once per gallery)         71.6 ms in total
+    BCF reverse-rank table (once per query set)                             43.4 ms in total
+    QE                                                                     0.007 ms per description
+    BCF                                                                    0.327 ms per description
+    fixed IER                                                              0.298 ms per description
+    IER-L                                                                  0.522 ms per description
+    IER-L balanced                                                         0.582 ms per description
+
+(total time 10.2 min)

@@ -1,0 +1,44 @@
+graph_rerank on icfg: k-reciprocal and GCR, each on the top-100 candidates of every description
+
+######## IRRA on ICFG-PEDES (settings from RSTPReid VAL) ########
+  --- seed reid_sorter  k-reciprocal settings from RSTPReid VAL: (10, 3, 0.7)
+  SELF-CHECK plain 63.75/38.44 (tables 63.75/38.44)  ->  OK
+      TEST official  k-reciprocal R1  62.43  R5  74.15  R10  79.37  mAP  45.42
+  --- seed reid_sorter  GCR          settings from RSTPReid VAL: (5, 0.1, 2)
+      TEST official  GCR          R1  64.11  R5  74.19  R10  79.49  mAP  48.31
+  --- seed reid_sorter_seed1  k-reciprocal settings from RSTPReid VAL: (20, 3, 0.5)
+      TEST official  k-reciprocal R1  62.18  R5  73.04  R10  76.43  mAP  48.32
+  --- seed reid_sorter_seed1  GCR          settings from RSTPReid VAL: (5, 0.1, 2)
+      TEST official  GCR          R1  64.11  R5  74.26  R10  79.53  mAP  48.28
+
+######## RDE on ICFG-PEDES (settings from RSTPReid VAL) ########
+  --- seed reid_sorter  k-reciprocal settings from RSTPReid VAL: (10, 3, 0.5)
+  SELF-CHECK plain 68.05/40.51 (tables 68.05/40.51)  ->  OK
+      TEST official  k-reciprocal R1  65.58  R5  76.28  R10  78.50  mAP  48.68
+  --- seed reid_sorter  GCR          settings from RSTPReid VAL: (10, 0.1, 2)
+      TEST official  GCR          R1  66.72  R5  75.76  R10  80.09  mAP  51.37
+  --- seed reid_sorter_seed1  k-reciprocal settings from RSTPReid VAL: (20, 3, 0.7)
+      TEST official  k-reciprocal R1  67.53  R5  78.06  R10  82.51  mAP  49.49
+  --- seed reid_sorter_seed1  GCR          settings from RSTPReid VAL: (5, 0.1, 2)
+      TEST official  GCR          R1  67.35  R5  76.97  R10  81.90  mAP  50.28
+
+
+#################### SUMMARY (mean over identity-encoder seeds) ####################
+
+IRRA  official protocol
+  plain          R1  63.75  R5  80.28  R10  86.04  mAP  38.44
+  k-reciprocal   R1  62.31  R5  73.59  R10  77.90  mAP  46.87   (0.040 ms per description)
+  GCR            R1  64.11  R5  74.23  R10  79.51  mAP  48.30   (0.025 ms per description)
+IRRA  source photo removed (fair test)   R1 / R5 / mAP
+  k-reciprocal    56.1 /  67.2 /  44.1
+  GCR             58.2 /  68.3 /  45.6
+
+RDE  official protocol
+  plain          R1  68.05  R5  82.59  R10  87.56  mAP  40.51
+  k-reciprocal   R1  66.55  R5  77.17  R10  80.51  mAP  49.08   (0.045 ms per description)
+  GCR            R1  67.03  R5  76.36  R10  81.00  mAP  50.82   (0.020 ms per description)
+RDE  source photo removed (fair test)   R1 / R5 / mAP
+  k-reciprocal    60.1 /  70.8 /  46.3
+  GCR             61.0 /  70.6 /  48.1
+
+(total time 0.3 min)

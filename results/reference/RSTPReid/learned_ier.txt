@@ -1,0 +1,144 @@
+sorter seeds found: 3 (reid_sorter, reid_sorter_seed1, reid_sorter_seed2)
+IER-L: 8 look-alikes, top-8 matches, hidden 16, 400 steps, batch 64, lr 0.003, tau 0.5, 5-fold cross-validation by person on VAL
+
+######## IRRA ########
+  sorter reid_sorter: fixed IER settings chosen on VAL = (4, 1.0, 0.1, 4, 1.0, 0.1)
+    VAL  plain                      R1  43.45  R5  62.35  R10  69.50  mAP  35.42
+    VAL  fixed IER (tuned on all VAL) R1  45.05  R5  57.65  R10  64.40  mAP  45.21
+    VAL  IER-L cross-val, source dropout 0.0  R1  45.45  R5  53.25  R10  62.60  mAP  47.83
+    VAL  IER-L cross-val, source dropout 0.5  R1  44.75  R5  54.90  R10  62.80  mAP  47.59
+    chosen on VAL: source dropout 0.0; IER-L minus fixed IER (R1 + 0.5 mAP) = +1.71
+    TEST official  plain      R1  60.20  R5  81.45  R10  88.20  mAP  47.18
+    TEST official  fixed IER  R1  60.05  R5  74.70  R10  82.20  mAP  59.25
+    TEST official  IER-L      R1  58.95  R5  68.80  R10  79.05  mAP  62.58
+    IER-L vs plain    : Rank-1 58 fixed / 83 broken, p=0.043 (significant) | mAP diff 95% [+14.56, +16.23]
+    IER-L vs fixed IER: Rank-1 37 fixed / 59 broken, p=0.032 (significant) | mAP diff 95% [+2.85, +3.80]
+    extra analysis, source removed         R1/mAP: plain 48.82/41.23  fixed IER 47.90/50.25  IER-L 48.62/52.92
+    extra analysis, source CAMERA removed  R1/mAP: plain 44.36/39.39  fixed IER 44.05/47.28  IER-L 44.77/49.44
+  sorter reid_sorter_seed1: fixed IER settings chosen on VAL = (4, 1.0, 0.1, 4, 1.0, 0.1)
+    VAL  plain                      R1  43.45  R5  62.35  R10  69.50  mAP  35.42
+    VAL  fixed IER (tuned on all VAL) R1  45.00  R5  58.00  R10  64.60  mAP  45.30
+    VAL  IER-L cross-val, source dropout 0.0  R1  45.30  R5  52.70  R10  62.65  mAP  47.98
+    VAL  IER-L cross-val, source dropout 0.5  R1  45.05  R5  54.40  R10  63.00  mAP  47.85
+    chosen on VAL: source dropout 0.0; IER-L minus fixed IER (R1 + 0.5 mAP) = +1.64
+    TEST official  plain      R1  60.20  R5  81.45  R10  88.20  mAP  47.18
+    TEST official  fixed IER  R1  60.55  R5  74.40  R10  82.20  mAP  59.35
+    TEST official  IER-L      R1  59.55  R5  68.95  R10  79.45  mAP  62.79
+    IER-L vs plain    : Rank-1 63 fixed / 76 broken, p=0.309 (n.s.) | mAP diff 95% [+14.80, +16.45]
+    IER-L vs fixed IER: Rank-1 36 fixed / 56 broken, p=0.047 (significant) | mAP diff 95% [+2.97, +3.93]
+    extra analysis, source removed         R1/mAP: plain 48.82/41.23  fixed IER 48.10/50.34  IER-L 48.92/53.13
+    extra analysis, source CAMERA removed  R1/mAP: plain 44.36/39.39  fixed IER 44.31/47.34  IER-L 44.87/49.56
+  sorter reid_sorter_seed2: fixed IER settings chosen on VAL = (4, 1.0, 0.1, 4, 0.5, 0.1)
+    VAL  plain                      R1  43.45  R5  62.35  R10  69.50  mAP  35.42
+    VAL  fixed IER (tuned on all VAL) R1  45.10  R5  58.35  R10  64.75  mAP  44.95
+    VAL  IER-L cross-val, source dropout 0.0  R1  45.20  R5  53.60  R10  61.90  mAP  47.79
+    VAL  IER-L cross-val, source dropout 0.5  R1  44.95  R5  54.70  R10  62.55  mAP  47.56
+    chosen on VAL: source dropout 0.0; IER-L minus fixed IER (R1 + 0.5 mAP) = +1.52
+    TEST official  plain      R1  60.20  R5  81.45  R10  88.20  mAP  47.18
+    TEST official  fixed IER  R1  60.65  R5  74.90  R10  82.95  mAP  58.81
+    TEST official  IER-L      R1  59.35  R5  68.70  R10  79.55  mAP  62.72
+    IER-L vs plain    : Rank-1 58 fixed / 75 broken, p=0.165 (n.s.) | mAP diff 95% [+14.73, +16.35]
+    IER-L vs fixed IER: Rank-1 32 fixed / 58 broken, p=0.008 (significant) | mAP diff 95% [+3.41, +4.41]
+    extra analysis, source removed         R1/mAP: plain 48.82/41.23  fixed IER 48.26/50.29  IER-L 48.77/53.09
+    extra analysis, source CAMERA removed  R1/mAP: plain 44.36/39.39  fixed IER 44.46/47.48  IER-L 44.87/49.55
+
+######## RDE ########
+  sorter reid_sorter: fixed IER settings chosen on VAL = (4, 1.0, 0.05, 4, 1.0, 0.02)
+    VAL  plain                      R1  48.10  R5  63.85  R10  71.45  mAP  38.68
+    VAL  fixed IER (tuned on all VAL) R1  48.55  R5  56.40  R10  65.00  mAP  49.18
+    VAL  IER-L cross-val, source dropout 0.0  R1  48.45  R5  54.95  R10  64.10  mAP  50.65
+    VAL  IER-L cross-val, source dropout 0.5  R1  48.20  R5  55.05  R10  64.60  mAP  50.71
+    chosen on VAL: source dropout 0.0; IER-L minus fixed IER (R1 + 0.5 mAP) = +0.63
+    TEST official  plain      R1  63.30  R5  83.75  R10  89.55  mAP  50.58
+    TEST official  fixed IER  R1  64.05  R5  75.60  R10  83.80  mAP  63.68
+    TEST official  IER-L      R1  64.75  R5  72.75  R10  82.20  mAP  66.38
+    IER-L vs plain    : Rank-1 82 fixed / 53 broken, p=0.016 (significant) | mAP diff 95% [+14.98, +16.61]
+    IER-L vs fixed IER: Rank-1 59 fixed / 45 broken, p=0.202 (n.s.) | mAP diff 95% [+2.25, +3.13]
+    extra analysis, source removed         R1/mAP: plain 52.67/44.80  fixed IER 53.28/55.01  IER-L 53.59/56.79
+    extra analysis, source CAMERA removed  R1/mAP: plain 48.82/42.88  fixed IER 49.54/52.00  IER-L 50.26/53.64
+  sorter reid_sorter_seed1: fixed IER settings chosen on VAL = (4, 0.7, 0.1, 4, 1.0, 0.02)
+    VAL  plain                      R1  48.10  R5  63.85  R10  71.45  mAP  38.68
+    VAL  fixed IER (tuned on all VAL) R1  48.15  R5  56.10  R10  64.95  mAP  48.97
+    VAL  IER-L cross-val, source dropout 0.0  R1  48.50  R5  55.20  R10  65.40  mAP  50.65
+    VAL  IER-L cross-val, source dropout 0.5  R1  48.10  R5  55.30  R10  65.00  mAP  50.67
+    chosen on VAL: source dropout 0.0; IER-L minus fixed IER (R1 + 0.5 mAP) = +1.19
+    TEST official  plain      R1  63.30  R5  83.75  R10  89.55  mAP  50.58
+    TEST official  fixed IER  R1  63.75  R5  75.55  R10  83.45  mAP  63.93
+    TEST official  IER-L      R1  64.80  R5  72.75  R10  82.05  mAP  66.50
+    IER-L vs plain    : Rank-1 85 fixed / 55 broken, p=0.014 (significant) | mAP diff 95% [+15.09, +16.73]
+    IER-L vs fixed IER: Rank-1 70 fixed / 49 broken, p=0.066 (n.s.) | mAP diff 95% [+2.12, +3.01]
+    extra analysis, source removed         R1/mAP: plain 52.67/44.80  fixed IER 53.28/54.98  IER-L 53.69/56.90
+    extra analysis, source CAMERA removed  R1/mAP: plain 48.82/42.88  fixed IER 49.64/51.94  IER-L 50.41/53.73
+  sorter reid_sorter_seed2: fixed IER settings chosen on VAL = (4, 0.7, 0.1, 4, 1.0, 0.02)
+    VAL  plain                      R1  48.10  R5  63.85  R10  71.45  mAP  38.68
+    VAL  fixed IER (tuned on all VAL) R1  48.20  R5  55.90  R10  65.10  mAP  48.98
+    VAL  IER-L cross-val, source dropout 0.0  R1  48.25  R5  55.05  R10  65.00  mAP  50.58
+    VAL  IER-L cross-val, source dropout 0.5  R1  48.20  R5  55.25  R10  64.90  mAP  50.62
+    chosen on VAL: source dropout 0.0; IER-L minus fixed IER (R1 + 0.5 mAP) = +0.85
+    TEST official  plain      R1  63.30  R5  83.75  R10  89.55  mAP  50.58
+    TEST official  fixed IER  R1  63.75  R5  75.90  R10  83.25  mAP  63.91
+    TEST official  IER-L      R1  64.75  R5  73.10  R10  82.40  mAP  66.51
+    IER-L vs plain    : Rank-1 82 fixed / 53 broken, p=0.016 (significant) | mAP diff 95% [+15.11, +16.75]
+    IER-L vs fixed IER: Rank-1 65 fixed / 45 broken, p=0.070 (n.s.) | mAP diff 95% [+2.16, +3.02]
+    extra analysis, source removed         R1/mAP: plain 52.67/44.80  fixed IER 53.23/54.99  IER-L 53.28/56.90
+    extra analysis, source CAMERA removed  R1/mAP: plain 48.82/42.88  fixed IER 49.59/51.93  IER-L 49.90/53.72
+
+######## APTM ########
+  sorter reid_sorter: fixed IER settings chosen on VAL = (4, 1.0, 0.05, 4, 1.0, 0.1)
+    VAL  plain                      R1  46.50  R5  64.40  R10  69.45  mAP  35.63
+    VAL  fixed IER (tuned on all VAL) R1  47.90  R5  59.90  R10  65.80  mAP  47.99
+    VAL  IER-L cross-val, source dropout 0.0  R1  48.70  R5  57.55  R10  64.60  mAP  50.40
+    VAL  IER-L cross-val, source dropout 0.5  R1  48.45  R5  57.30  R10  64.50  mAP  50.29
+    chosen on VAL: source dropout 0.0; IER-L minus fixed IER (R1 + 0.5 mAP) = +2.00
+    TEST official  plain      R1  66.45  R5  85.60  R10  90.60  mAP  50.64
+    TEST official  fixed IER  R1  68.35  R5  80.10  R10  87.05  mAP  66.51
+    TEST official  IER-L      R1  68.45  R5  77.55  R10  84.95  mAP  69.12
+    IER-L vs plain    : Rank-1 76 fixed / 36 broken, p=0.000 (significant) | mAP diff 95% [+17.58, +19.35]
+    IER-L vs fixed IER: Rank-1 48 fixed / 46 broken, p=0.918 (n.s.) | mAP diff 95% [+2.11, +3.13]
+    extra analysis, source removed         R1/mAP: plain 55.44/44.49  fixed IER 57.79/57.91  IER-L 56.77/58.84
+    extra analysis, source CAMERA removed  R1/mAP: plain 51.33/42.68  fixed IER 53.59/54.76  IER-L 52.51/55.02
+  sorter reid_sorter_seed1: fixed IER settings chosen on VAL = (4, 1.0, 0.05, 4, 1.0, 0.1)
+    VAL  plain                      R1  46.50  R5  64.40  R10  69.45  mAP  35.63
+    VAL  fixed IER (tuned on all VAL) R1  48.00  R5  59.95  R10  65.70  mAP  47.97
+    VAL  IER-L cross-val, source dropout 0.0  R1  47.85  R5  57.35  R10  64.40  mAP  50.29
+    VAL  IER-L cross-val, source dropout 0.5  R1  47.70  R5  57.65  R10  64.50  mAP  50.14
+    chosen on VAL: source dropout 0.0; IER-L minus fixed IER (R1 + 0.5 mAP) = +1.01
+    TEST official  plain      R1  66.45  R5  85.60  R10  90.60  mAP  50.64
+    TEST official  fixed IER  R1  68.60  R5  80.10  R10  87.45  mAP  66.63
+    TEST official  IER-L      R1  68.05  R5  77.05  R10  85.15  mAP  69.08
+    IER-L vs plain    : Rank-1 77 fixed / 45 broken, p=0.005 (significant) | mAP diff 95% [+17.51, +19.31]
+    IER-L vs fixed IER: Rank-1 43 fixed / 54 broken, p=0.310 (n.s.) | mAP diff 95% [+1.96, +2.99]
+    extra analysis, source removed         R1/mAP: plain 55.44/44.49  fixed IER 57.90/58.02  IER-L 56.77/58.92
+    extra analysis, source CAMERA removed  R1/mAP: plain 51.33/42.68  fixed IER 53.59/54.81  IER-L 52.36/55.02
+  sorter reid_sorter_seed2: fixed IER settings chosen on VAL = (4, 1.0, 0.05, 4, 1.0, 0.1)
+    VAL  plain                      R1  46.50  R5  64.40  R10  69.45  mAP  35.63
+    VAL  fixed IER (tuned on all VAL) R1  48.40  R5  59.70  R10  66.20  mAP  48.10
+    VAL  IER-L cross-val, source dropout 0.0  R1  48.30  R5  57.85  R10  64.35  mAP  50.21
+    VAL  IER-L cross-val, source dropout 0.5  R1  48.15  R5  57.60  R10  64.60  mAP  50.09
+    chosen on VAL: source dropout 0.0; IER-L minus fixed IER (R1 + 0.5 mAP) = +0.95
+    TEST official  plain      R1  66.45  R5  85.60  R10  90.60  mAP  50.64
+    TEST official  fixed IER  R1  68.40  R5  80.20  R10  87.30  mAP  66.74
+    TEST official  IER-L      R1  68.05  R5  77.65  R10  85.65  mAP  68.99
+    IER-L vs plain    : Rank-1 81 fixed / 49 broken, p=0.006 (significant) | mAP diff 95% [+17.46, +19.22]
+    IER-L vs fixed IER: Rank-1 46 fixed / 53 broken, p=0.547 (n.s.) | mAP diff 95% [+1.77, +2.75]
+    extra analysis, source removed         R1/mAP: plain 55.44/44.49  fixed IER 57.69/58.02  IER-L 56.46/58.93
+    extra analysis, source CAMERA removed  R1/mAP: plain 51.33/42.68  fixed IER 53.44/54.89  IER-L 52.21/55.03
+
+================ TEST, official RSTPReid protocol, mean +- std over sorter seeds ================
+  IRRA   plain      R1  60.20 +- 0.00   R5  81.45 +- 0.00   R10  88.20 +- 0.00   mAP  47.18 +- 0.00
+  IRRA   fixed IER  R1  60.42 +- 0.32   R5  74.67 +- 0.25   R10  82.45 +- 0.43   mAP  59.14 +- 0.29
+  IRRA   IER-L      R1  59.28 +- 0.31   R5  68.82 +- 0.13   R10  79.35 +- 0.26   mAP  62.70 +- 0.11
+  RDE    plain      R1  63.30 +- 0.00   R5  83.75 +- 0.00   R10  89.55 +- 0.00   mAP  50.58 +- 0.00
+  RDE    fixed IER  R1  63.85 +- 0.17   R5  75.68 +- 0.19   R10  83.50 +- 0.28   mAP  63.84 +- 0.14
+  RDE    IER-L      R1  64.77 +- 0.03   R5  72.87 +- 0.20   R10  82.22 +- 0.18   mAP  66.47 +- 0.07
+  APTM   plain      R1  66.45 +- 0.00   R5  85.60 +- 0.00   R10  90.60 +- 0.00   mAP  50.64 +- 0.00
+  APTM   fixed IER  R1  68.45 +- 0.13   R5  80.13 +- 0.06   R10  87.27 +- 0.20   mAP  66.63 +- 0.11
+  APTM   IER-L      R1  68.18 +- 0.23   R5  77.42 +- 0.32   R10  85.25 +- 0.36   mAP  69.07 +- 0.07
+
+================ PRE-DECLARED DECISION (cross-validation on VAL only) ================
+  IRRA   IER-L minus fixed IER on VAL (R1 + 0.5 mAP, mean over seeds): +1.63  -> IER-L better
+  RDE    IER-L minus fixed IER on VAL (R1 + 0.5 mAP, mean over seeds): +0.89  -> IER-L better
+  APTM   IER-L minus fixed IER on VAL (R1 + 0.5 mAP, mean over seeds): +1.32  -> IER-L better
+  VERDICT: IER-L becomes the main method (3 of 3 matchers better, needed 2)
+
+(time 6.8 min)

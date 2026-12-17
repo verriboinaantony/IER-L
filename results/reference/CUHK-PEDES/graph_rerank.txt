@@ -1,0 +1,52 @@
+graph_rerank on cuhk: k-reciprocal and GCR, each on the top-100 candidates of every description
+
+######## IRRA  ($IERL_ROOT/irra_cuhk_model) ########
+  SELF-CHECK plain 73.15/66.10 (tables 73.15/66.10)  ->  OK
+  --- seed reid_sorter  k-reciprocal chosen on VAL: (10, 3, 0.7)   VAL R1  71.79  R5  85.48  R10  90.26  mAP  71.86
+      TEST official  k-reciprocal R1  71.47  R5  86.09  R10  91.39  mAP  71.42
+  --- seed reid_sorter  GCR          chosen on VAL: (5, 0.1, 2)   VAL R1  73.89  R5  87.58  R10  92.40  mAP  70.07
+      TEST official  GCR          R1  73.42  R5  88.09  R10  92.90  mAP  69.52
+  --- seed reid_sorter_seed1  k-reciprocal chosen on VAL: (10, 3, 0.7)   VAL R1  71.71  R5  85.40  R10  90.44  mAP  71.84
+      TEST official  k-reciprocal R1  71.72  R5  86.21  R10  91.55  mAP  71.44
+  --- seed reid_sorter_seed1  GCR          chosen on VAL: (5, 0.1, 2)   VAL R1  73.87  R5  87.59  R10  92.42  mAP  70.07
+      TEST official  GCR          R1  73.62  R5  88.04  R10  92.79  mAP  69.55
+  --- seed reid_sorter_seed2  k-reciprocal chosen on VAL: (10, 3, 0.7)   VAL R1  71.94  R5  85.50  R10  90.32  mAP  71.82
+      TEST official  k-reciprocal R1  71.78  R5  86.21  R10  91.26  mAP  71.42
+  --- seed reid_sorter_seed2  GCR          chosen on VAL: (20, 0.1, 2)   VAL R1  73.77  R5  87.30  R10  92.29  mAP  70.00
+      TEST official  GCR          R1  73.42  R5  88.01  R10  92.82  mAP  69.49
+
+######## RDE  ($IERL_ROOT/rde_models/rde_cuhk) ########
+  SELF-CHECK plain 75.86/67.52 (tables 75.86/67.52)  ->  OK
+  --- seed reid_sorter  k-reciprocal chosen on VAL: (10, 3, 0.7)   VAL R1  74.11  R5  86.23  R10  91.54  mAP  72.95
+      TEST official  k-reciprocal R1  74.50  R5  87.02  R10  92.27  mAP  72.83
+  --- seed reid_sorter  GCR          chosen on VAL: (5, 0.1, 2)   VAL R1  75.87  R5  88.75  R10  92.94  mAP  71.41
+      TEST official  GCR          R1  75.75  R5  88.73  R10  93.26  mAP  71.02
+  --- seed reid_sorter_seed1  k-reciprocal chosen on VAL: (10, 3, 0.7)   VAL R1  74.15  R5  86.49  R10  91.64  mAP  72.95
+      TEST official  k-reciprocal R1  74.37  R5  86.96  R10  92.40  mAP  72.76
+  --- seed reid_sorter_seed1  GCR          chosen on VAL: (5, 0.1, 2)   VAL R1  75.89  R5  88.73  R10  92.87  mAP  71.45
+      TEST official  GCR          R1  75.68  R5  88.79  R10  93.26  mAP  70.94
+  --- seed reid_sorter_seed2  k-reciprocal chosen on VAL: (10, 3, 0.7)   VAL R1  74.65  R5  86.31  R10  91.70  mAP  73.08
+      TEST official  k-reciprocal R1  74.35  R5  86.89  R10  92.19  mAP  72.80
+  --- seed reid_sorter_seed2  GCR          chosen on VAL: (20, 0.1, 2)   VAL R1  75.79  R5  88.67  R10  92.77  mAP  71.37
+      TEST official  GCR          R1  75.60  R5  88.56  R10  93.03  mAP  70.97
+
+
+#################### SUMMARY (mean over identity-encoder seeds) ####################
+
+IRRA  official protocol
+  plain          R1  73.15  R5  89.85  R10  93.70  mAP  66.10
+  k-reciprocal   R1  71.66  R5  86.17  R10  91.40  mAP  71.43   (0.036 ms per description)
+  GCR            R1  73.49  R5  88.05  R10  92.84  mAP  69.52   (0.018 ms per description)
+IRRA  source photo removed (fair test)   R1 / R5 / mAP
+  k-reciprocal    57.4 /  74.0 /  60.6
+  GCR             57.5 /  74.6 /  58.5
+
+RDE  official protocol
+  plain          R1  75.86  R5  90.16  R10  94.10  mAP  67.52
+  k-reciprocal   R1  74.40  R5  86.96  R10  92.28  mAP  72.79   (0.027 ms per description)
+  GCR            R1  75.68  R5  88.69  R10  93.18  mAP  70.97   (0.019 ms per description)
+RDE  source photo removed (fair test)   R1 / R5 / mAP
+  k-reciprocal    59.3 /  75.1 /  61.8
+  GCR             59.9 /  76.0 /  60.2
+
+(total time 0.5 min)

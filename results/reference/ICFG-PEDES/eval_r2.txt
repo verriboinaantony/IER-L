@@ -1,0 +1,78 @@
+eval_r2 on icfg: R1 / R2 / R5 / R10 / mAP for every method (settings chosen exactly as before)
+
+######## IRRA on ICFG-PEDES (settings from RSTPReid VAL) ########
+  --- seed reid_sorter: settings from RSTPReid VAL
+      TEST official  plain           R1  63.75  R2  71.80  R5  80.28  R10  86.04  mAP  38.44
+      TEST official  QE              R1  65.23  R2  69.06  R5  75.36  R10  79.19  mAP  54.69
+      TEST official  k-reciprocal    R1  62.43  R2  70.46  R5  74.15  R10  79.37  mAP  45.42
+      TEST official  GCR             R1  64.11  R2  68.57  R5  74.19  R10  79.49  mAP  48.31
+      TEST official  BCF             R1  65.43  R2  71.26  R5  77.24  R10  83.47  mAP  41.48
+      TEST official  IER-L balanced  R1  65.74  R2  71.83  R5  78.68  R10  80.08  mAP  54.36
+      TEST official  IER-L           R1  65.64  R2  67.81  R5  71.82  R10  76.25  mAP  57.37
+  --- seed reid_sorter_seed1: settings from RSTPReid VAL
+      TEST official  plain           R1  63.75  R2  71.80  R5  80.28  R10  86.04  mAP  38.44
+      TEST official  QE              R1  65.22  R2  68.96  R5  75.45  R10  79.26  mAP  54.65
+      TEST official  k-reciprocal    R1  62.18  R2  68.18  R5  73.04  R10  76.43  mAP  48.32
+      TEST official  GCR             R1  64.11  R2  68.55  R5  74.26  R10  79.53  mAP  48.28
+      TEST official  BCF             R1  65.39  R2  71.11  R5  77.32  R10  83.55  mAP  41.48
+      TEST official  IER-L balanced  R1  65.80  R2  72.29  R5  79.50  R10  81.00  mAP  53.28
+      TEST official  IER-L           R1  65.64  R2  67.73  R5  71.54  R10  76.16  mAP  57.45
+
+######## RDE on ICFG-PEDES (settings from RSTPReid VAL) ########
+  --- seed reid_sorter: settings from RSTPReid VAL
+      TEST official  plain           R1  68.05  R2  75.01  R5  82.59  R10  87.56  mAP  40.51
+      TEST official  QE              R1  68.54  R2  71.96  R5  76.33  R10  80.51  mAP  57.80
+      TEST official  k-reciprocal    R1  65.58  R2  72.21  R5  76.28  R10  78.50  mAP  48.68
+      TEST official  GCR             R1  66.72  R2  71.00  R5  75.76  R10  80.09  mAP  51.37
+      TEST official  BCF             R1  68.37  R2  73.73  R5  81.83  R10  87.27  mAP  41.27
+      TEST official  IER-L balanced  R1  69.27  R2  75.76  R5  82.56  R10  84.07  mAP  54.14
+      TEST official  IER-L           R1  68.93  R2  70.99  R5  74.59  R10  78.64  mAP  59.80
+  --- seed reid_sorter_seed1: settings from RSTPReid VAL
+      TEST official  plain           R1  68.05  R2  75.01  R5  82.59  R10  87.56  mAP  40.51
+      TEST official  QE              R1  68.57  R2  71.99  R5  76.43  R10  80.63  mAP  57.76
+      TEST official  k-reciprocal    R1  67.53  R2  73.82  R5  78.06  R10  82.51  mAP  49.49
+      TEST official  GCR             R1  67.35  R2  71.43  R5  76.97  R10  81.90  mAP  50.28
+      TEST official  BCF             R1  68.43  R2  73.83  R5  81.71  R10  87.26  mAP  41.27
+      TEST official  IER-L balanced  R1  69.23  R2  76.60  R5  84.16  R10  85.76  mAP  49.93
+      TEST official  IER-L           R1  69.08  R2  70.98  R5  74.59  R10  78.63  mAP  59.85
+
+
+#################### SUMMARY (mean over identity-encoder seeds) ####################
+
+IRRA  official protocol
+  plain           R1  63.75  R2  71.80  R5  80.28  R10  86.04  mAP  38.44
+  QE              R1  65.22  R2  69.01  R5  75.41  R10  79.23  mAP  54.67
+  k-reciprocal    R1  62.31  R2  69.32  R5  73.59  R10  77.90  mAP  46.87
+  GCR             R1  64.11  R2  68.56  R5  74.23  R10  79.51  mAP  48.30
+  BCF             R1  65.41  R2  71.18  R5  77.28  R10  83.51  mAP  41.48
+  IER-L balanced  R1  65.77  R2  72.06  R5  79.09  R10  80.54  mAP  53.82
+  IER-L           R1  65.64  R2  67.77  R5  71.68  R10  76.20  mAP  57.41
+IRRA  source photo removed (fair test)   R1 / R2 / R5 / mAP
+  plain            57.3 /  65.4 /  74.5 /  36.2
+  QE               59.0 /  62.7 /  69.2 /  51.1
+  k-reciprocal     56.1 /  62.8 /  67.2 /  44.1
+  GCR              58.2 /  62.7 /  68.3 /  45.6
+  BCF              58.9 /  64.9 /  71.4 /  39.1
+  IER-L balanced   60.0 /  66.3 /  73.8 /  50.8
+  IER-L            59.9 /  62.0 /  65.8 /  54.3
+  SELF-CHECK IRRA: R1/mAP of all 7 methods vs our tables -> OK
+
+RDE  official protocol
+  plain           R1  68.05  R2  75.01  R5  82.59  R10  87.56  mAP  40.51
+  QE              R1  68.55  R2  71.97  R5  76.38  R10  80.57  mAP  57.78
+  k-reciprocal    R1  66.55  R2  73.01  R5  77.17  R10  80.51  mAP  49.08
+  GCR             R1  67.03  R2  71.22  R5  76.36  R10  81.00  mAP  50.82
+  BCF             R1  68.40  R2  73.78  R5  81.77  R10  87.26  mAP  41.27
+  IER-L balanced  R1  69.25  R2  76.18  R5  83.36  R10  84.92  mAP  52.03
+  IER-L           R1  69.01  R2  70.98  R5  74.59  R10  78.64  mAP  59.82
+RDE  source photo removed (fair test)   R1 / R2 / R5 / mAP
+  plain            61.4 /  68.6 /  76.7 /  38.1
+  QE               61.9 /  65.5 /  70.3 /  53.9
+  k-reciprocal     60.1 /  66.4 /  70.8 /  46.3
+  GCR              61.0 /  65.4 /  70.6 /  48.1
+  BCF              61.1 /  66.7 /  75.8 /  38.8
+  IER-L balanced   62.9 /  70.3 /  78.2 /  49.0
+  IER-L            62.9 /  64.9 /  68.6 /  56.6
+  SELF-CHECK RDE: R1/mAP of all 7 methods vs our tables -> OK
+
+(total time 3.9 min)

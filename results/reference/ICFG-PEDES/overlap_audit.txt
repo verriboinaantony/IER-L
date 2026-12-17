@@ -1,0 +1,38 @@
+================ PART A: starting checkpoint of the ICFG-PEDES identity encoder ================
+  candidate $IERL_ROOT/rde_models/rde_icfg  (152 image-encoder tensors)
+  candidate $IERL_ROOT/rde_models/rde_rstp  (152 image-encoder tensors)
+  candidate $IERL_ROOT/rde_models/rde_cuhk  (152 image-encoder tensors)
+  candidate $IERL_ROOT/runs/RSTPReid/20261128_111546_RDE_random_TAL+sr0.3_tau0.015_margin0.1_n0.0  (152 image-encoder tensors)
+
+  encoder $IERL_ROOT/runs/ICFG-PEDES/reid_sorter  (152 image-encoder tensors)
+     relative distance 0.005112   (152 tensors compared)   $IERL_ROOT/rde_models/rde_icfg
+     relative distance 0.023154   (152 tensors compared)   $IERL_ROOT/rde_models/rde_rstp
+     relative distance 0.023256   (152 tensors compared)   $IERL_ROOT/runs/RSTPReid/20261128_111546_RDE_random_TAL+sr0.3_tau0.015_margin0.1_n0.0
+     relative distance 0.029756   (152 tensors compared)   $IERL_ROOT/rde_models/rde_cuhk
+  -> STARTED FROM: $IERL_ROOT/rde_models/rde_icfg
+
+  encoder $IERL_ROOT/runs/ICFG-PEDES/reid_sorter_seed1  (152 image-encoder tensors)
+     relative distance 0.005126   (152 tensors compared)   $IERL_ROOT/rde_models/rde_icfg
+     relative distance 0.023157   (152 tensors compared)   $IERL_ROOT/rde_models/rde_rstp
+     relative distance 0.023258   (152 tensors compared)   $IERL_ROOT/runs/RSTPReid/20261128_111546_RDE_random_TAL+sr0.3_tau0.015_margin0.1_n0.0
+     relative distance 0.029757   (152 tensors compared)   $IERL_ROOT/rde_models/rde_cuhk
+  -> STARTED FROM: $IERL_ROOT/rde_models/rde_icfg
+
+================ PART B: RSTPReid images inside the ICFG-PEDES test set ================
+  ICFG-PEDES test: 19848 images, 1000 identities
+  RSTPReid train (18505 images): ICFG test images with a near-duplicate:  2224 (11.2%), exact hash:  1688;  ICFG test identities affected: 886 of 1000
+  RSTPReid val   ( 1000 images): ICFG test images with a near-duplicate:   130 (0.7%), exact hash:   108;  ICFG test identities affected: 73 of 1000
+  RSTPReid test  ( 1000 images): ICFG test images with a near-duplicate:   151 (0.8%), exact hash:   103;  ICFG test identities affected: 86 of 1000
+  example pairs (left: ICFG test, right: RSTPReid) saved to $IERL_ROOT/runs/ICFG-PEDES/overlap_examples.png
+     d=0  0000_032_14_0303morning_0246_0.jpg  <->  0000_c14_0032.jpg
+     d=1  0000_004_01_0303morning_0017_1.jpg  <->  0000_c1_0004.jpg
+     d=0  0461_028_01_0303afternoon_0156_5.jpg  <->  0461_c1_0028.jpg
+     d=0  0461_012_05_0303afternoon_0142_1.jpg  <->  0461_c5_0012.jpg
+     d=0  0663_005_12_0302noon_1269_0.jpg  <->  3723_c12_0005.jpg
+     d=0  0663_013_11_0302noon_1277_1_ex.jpg  <->  3723_c11_0013.jpg
+     d=0  0663_022_10_0302noon_1331_0.jpg  <->  3723_c10_0022.jpg
+     d=0  0663_017_06_0302noon_0990_2.jpg  <->  3723_c6_0017.jpg
+     d=4  2440_022_05_0114morning_0892_2.jpg  <->  3992_c11_0016.jpg
+     d=0  0850_002_01_0114morning_1467_2.jpg  <->  3910_c1_0002.jpg
+     d=0  0850_030_14_0114morning_1440_0.jpg  <->  3910_c14_0030.jpg
+     d=0  0842_001_01_0114morning_1287_1.jpg  <->  3902_c1_0001.jpg

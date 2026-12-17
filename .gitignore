@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# working folder, data, checkpoints and features (never committed)
+workdir/
+data/
+runs/
+*.pth
+*.pt
+*.tar
+*.zip
+events.out.tfevents.*
+
+# local environment files
+scripts/env_local.bat
+scripts/env_local.sh
+.env
+.vscode/
+.idea/

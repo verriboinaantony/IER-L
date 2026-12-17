@@ -1,0 +1,18 @@
+# Package versions of the environment that produced the paper's results (Python 3.10, Windows, one NVIDIA GPU, CUDA 12.8).
+# Install PyTorch first from the PyTorch index, e.g.
+#   pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
+# then:  pip install -r requirements.txt
+torch==2.11.0
+torchvision==0.26.0
+numpy==1.26.4
+pillow==12.3.0
+matplotlib==3.10.9
+scikit-learn==1.7.2
+PyYAML==6.0.4
+scipy==1.15.3
+tqdm==4.70.1
+# needed by the official RDE / IRRA code that the tools and the dataset loaders call
+easydict==1.14
+ftfy==6.3.1
+regex==2026.9.29
+prettytable==3.18.0

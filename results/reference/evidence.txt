@@ -1,0 +1,129 @@
+================ PART G: IS THE GAP REAL? (RSTPReid test, plain matchers) ================
+
+  IRRA on RSTPReid (visual similarity: matcher image features)
+    G1 source photo is the top-ranked photo of its person:  42.0% of descriptions (chance 20.0%;  n=2000)
+    G2 score gap, source minus the person's other photos (standardised): +0.528  (source higher in 77.9% of descriptions)
+    G3 source beats ANOTHER photo of the same person (chance 50%), by visual similarity of that photo to the source (8000 pairs):
+       most similar 10% (near-duplicates)   (similarity 0.81-0.96): source wins  58.0%   [same camera 48.5% of these]
+       next 15%                             (similarity 0.73-0.81): source wins  63.7%   [same camera 14.7% of these]
+       next 25%                             (similarity 0.62-0.73): source wins  67.2%   [same camera  9.6% of these]
+       least similar 50%                    (similarity -0.08-0.62): source wins  77.6%   [same camera  1.9% of these]
+       same camera as the source           : source wins  59.7%  (832 pairs)
+       another camera                      : source wins  72.3%  (7168 pairs)
+    G4 control (n=2000): Rank-1 all 60.2 | source removed 49.0 (-11.2) | random other photo removed 57.9 (-2.4);  mAP 47.2 | 41.4 | 46.9
+
+  RDE on RSTPReid (visual similarity: matcher image features)
+    G1 source photo is the top-ranked photo of its person:  44.6% of descriptions (chance 20.0%;  n=2000)
+    G2 score gap, source minus the person's other photos (standardised): +0.623  (source higher in 79.8% of descriptions)
+    G3 source beats ANOTHER photo of the same person (chance 50%), by visual similarity of that photo to the source (8000 pairs):
+       most similar 10% (near-duplicates)   (similarity 0.83-0.97): source wins  54.4%   [same camera 44.5% of these]
+       next 15%                             (similarity 0.75-0.83): source wins  64.2%   [same camera 19.7% of these]
+       next 25%                             (similarity 0.63-0.75): source wins  69.3%   [same camera  8.2% of these]
+       least similar 50%                    (similarity -0.13-0.63): source wins  79.5%   [same camera  1.9% of these]
+       same camera as the source           : source wins  61.3%  (832 pairs)
+       another camera                      : source wins  73.4%  (7168 pairs)
+    G4 control (n=2000): Rank-1 all 63.3 | source removed 52.3 (-11.0) | random other photo removed 61.5 (-1.8);  mAP 50.6 | 44.8 | 50.4
+
+  APTM on RSTPReid (visual similarity: identity encoder (APTM has no separate image features))
+    G1 source photo is the top-ranked photo of its person:  41.6% of descriptions (chance 20.0%;  n=2000)
+    G2 score gap, source minus the person's other photos (standardised): +1.497  (source higher in 77.2% of descriptions)
+    G3 source beats ANOTHER photo of the same person (chance 50%), by visual similarity of that photo to the source (8000 pairs):
+       most similar 10% (near-duplicates)   (similarity 0.83-0.97): source wins  56.2%   [same camera 40.5% of these]
+       next 15%                             (similarity 0.76-0.83): source wins  62.8%   [same camera 17.3% of these]
+       next 25%                             (similarity 0.66-0.76): source wins  69.6%   [same camera  7.8% of these]
+       least similar 50%                    (similarity -0.06-0.66): source wins  76.0%   [same camera  3.6% of these]
+       same camera as the source           : source wins  59.1%  (832 pairs)
+       another camera                      : source wins  71.7%  (7168 pairs)
+    G4 control (n=2000): Rank-1 all 66.5 | source removed 55.8 (-10.7) | random other photo removed 64.4 (-2.1);  mAP 50.6 | 44.9 | 50.5
+
+================ PART A: ABLATION OF IER-L (RSTPReid test, mean +- std over sorter seeds) ================
+
+  IRRA
+    plain                                      official R1  60.20 +- 0.00   R5  81.45 +- 0.00   R10  88.20 +- 0.00   mAP  47.18 +- 0.00
+                                               camera-removed test: R1 44.36  mAP 39.39
+    full IER-L                                 official R1  59.28 +- 0.31   R5  68.82 +- 0.13   R10  79.35 +- 0.26   mAP  62.70 +- 0.11
+                                               camera-removed test: R1 44.84  mAP 49.52
+    photo side only                            official R1  58.42 +- 0.37   R5  69.48 +- 0.23   R10  80.58 +- 0.08   mAP  61.14 +- 0.06
+                                               camera-removed test: R1 44.79  mAP 48.99   full vs this: mAP diff 95% [+1.08,+1.83], [+1.22,+1.96], [+1.23,+1.97] | R1 p 0.682,0.002,0.141
+    description side only                      official R1  59.98 +- 0.08   R5  73.65 +- 0.30   R10  82.78 +- 0.20   mAP  58.74 +- 0.06
+                                               camera-removed test: R1 44.15  mAP 46.43   full vs this: mAP diff 95% [+3.50,+4.33], [+3.63,+4.41], [+3.55,+4.32] | R1 p 0.070,0.343,0.198
+    no learned attention (averages)            official R1  57.58 +- 0.21   R5  75.57 +- 0.32   R10  84.27 +- 0.37   mAP  54.65 +- 0.05
+                                               camera-removed test: R1 43.08  mAP 43.26   full vs this: mAP diff 95% [+7.18,+8.74], [+7.28,+8.87], [+7.29,+8.84] | R1 p 0.083,0.002,0.023
+    source dropout 0.5 instead of 0.0          official R1  59.37 +- 0.08   R5  69.52 +- 0.12   R10  80.43 +- 0.12   mAP  62.46 +- 0.08
+                                               camera-removed test: R1 45.23  mAP 50.04   full vs this: mAP diff 95% [+0.03,+0.36], [+0.15,+0.51], [+0.02,+0.34] | R1 p 0.154,0.608,1.000
+    matcher image features, not our encoder    official R1  59.35 +- 0.00   R5  74.05 +- 0.00   R10  81.90 +- 0.00   mAP  55.55 +- 0.00
+                                               camera-removed test: R1 44.05  mAP 44.30   full vs this: mAP diff 95% [+6.45,+7.62], [+6.67,+7.83], [+6.59,+7.76] | R1 p 0.530,0.788,1.000
+
+  RDE
+    plain                                      official R1  63.30 +- 0.00   R5  83.75 +- 0.00   R10  89.55 +- 0.00   mAP  50.58 +- 0.00
+                                               camera-removed test: R1 48.82  mAP 42.88
+    full IER-L                                 official R1  64.77 +- 0.03   R5  72.87 +- 0.20   R10  82.22 +- 0.18   mAP  66.47 +- 0.07
+                                               camera-removed test: R1 50.19  mAP 53.70
+    photo side only                            official R1  64.07 +- 0.32   R5  74.10 +- 0.30   R10  82.62 +- 0.51   mAP  65.43 +- 0.23
+                                               camera-removed test: R1 49.85  mAP 53.07   full vs this: mAP diff 95% [+0.82,+1.43], [+0.52,+1.12], [+0.87,+1.45] | R1 p 0.026,0.337,0.260
+    description side only                      official R1  64.08 +- 0.18   R5  76.85 +- 0.17   R10  84.70 +- 0.23   mAP  62.04 +- 0.07
+                                               camera-removed test: R1 49.11  mAP 50.15   full vs this: mAP diff 95% [+4.01,+4.81], [+3.98,+4.78], [+4.03,+4.84] | R1 p 0.082,0.294,0.171
+    no learned attention (averages)            official R1  61.43 +- 0.12   R5  77.95 +- 0.10   R10  85.43 +- 0.32   mAP  57.52 +- 0.09
+                                               camera-removed test: R1 47.25  mAP 45.84   full vs this: mAP diff 95% [+8.17,+9.70], [+8.10,+9.63], [+8.18,+9.73] | R1 p 0.000,0.000,0.000
+    source dropout 0.5 instead of 0.0          official R1  64.45 +- 0.38   R5  73.43 +- 0.28   R10  82.95 +- 0.05   mAP  66.53 +- 0.03
+                                               camera-removed test: R1 50.63  mAP 54.14   full vs this: mAP diff 95% [-0.29,-0.04], [-0.11,+0.13], [-0.17,+0.07] | R1 p 0.405,0.006,1.000
+    matcher image features, not our encoder    official R1  63.85 +- 0.00   R5  76.70 +- 0.00   R10  84.20 +- 0.00   mAP  59.76 +- 0.00
+                                               camera-removed test: R1 49.49  mAP 48.77   full vs this: mAP diff 95% [+6.05,+7.16], [+6.19,+7.27], [+6.19,+7.28] | R1 p 0.054,0.053,0.038
+
+  APTM
+    plain                                      official R1  66.45 +- 0.00   R5  85.60 +- 0.00   R10  90.60 +- 0.00   mAP  50.64 +- 0.00
+                                               camera-removed test: R1 51.33  mAP 42.68
+    full IER-L                                 official R1  68.18 +- 0.23   R5  77.42 +- 0.32   R10  85.25 +- 0.36   mAP  69.07 +- 0.07
+                                               camera-removed test: R1 52.36  mAP 55.02
+    photo side only                            official R1  67.95 +- 0.26   R5  78.43 +- 0.28   R10  86.23 +- 0.41   mAP  68.16 +- 0.07
+                                               camera-removed test: R1 52.03  mAP 54.37   full vs this: mAP diff 95% [+0.50,+1.28], [+0.53,+1.27], [+0.55,+1.27] | R1 p 0.246,0.696,0.773
+    description side only                      official R1  66.33 +- 0.12   R5  80.07 +- 0.13   R10  87.00 +- 0.05   mAP  65.31 +- 0.05
+                                               camera-removed test: R1 51.25  mAP 52.70   full vs this: mAP diff 95% [+3.34,+4.39], [+3.21,+4.24], [+3.18,+4.22] | R1 p 0.000,0.005,0.007
+    no learned attention (averages)            official R1  68.02 +- 0.20   R5  82.60 +- 0.33   R10  88.18 +- 0.33   mAP  62.86 +- 0.02
+                                               camera-removed test: R1 51.01  mAP 48.61   full vs this: mAP diff 95% [+5.48,+6.95], [+5.48,+6.92], [+5.42,+6.83] | R1 p 0.406,0.856,0.796
+    source dropout 0.5 instead of 0.0          official R1  68.68 +- 0.08   R5  77.72 +- 0.50   R10  85.47 +- 0.33   mAP  69.02 +- 0.12
+                                               camera-removed test: R1 52.67  mAP 55.22   full vs this: mAP diff 95% [-0.07,+0.11], [-0.10,+0.10], [-0.02,+0.23] | R1 p 0.648,0.024,0.034
+
+================ ICFG-PEDES (gap evidence + ablation; modules trained on RSTPReid VAL, first seed) ================
+
+  IRRA on ICFG-PEDES (visual similarity: matcher image features)
+    G1 source photo is the top-ranked photo of its person:  34.7% of descriptions (chance  5.0%;  n=19848)
+    G2 score gap, source minus the person's other photos (standardised): +0.929  (source higher in 95.3% of descriptions)
+    G3 source beats ANOTHER photo of the same person (chance 50%), by visual similarity of that photo to the source (374524 pairs):
+       most similar 10% (near-duplicates)   (similarity 0.87-1.00): source wins  65.8%   [same camera 58.3% of these]
+       next 15%                             (similarity 0.79-0.87): source wins  76.5%   [same camera 30.1% of these]
+       next 25%                             (similarity 0.68-0.79): source wins  84.3%   [same camera 18.0% of these]
+       least similar 50%                    (similarity -0.23-0.68): source wins  92.3%   [same camera  9.6% of these]
+       same camera as the source           : source wins  76.8%  (73538 pairs)
+       another camera                      : source wins  87.4%  (300986 pairs)
+    G4 control (n=19848): Rank-1 all 63.7 | source removed 57.2 (-6.5) | random other photo removed 63.4 (-0.3);  mAP 38.4 | 36.1 | 38.1
+    ablation on ICFG-PEDES (R1 / R5 / R10 / mAP official | R1 / mAP camera-removed test):
+      plain                                       63.75 /  80.28 /  86.04 /  38.44  |   48.18 /  31.27
+      full IER-L                                  65.64 /  71.82 /  76.25 /  57.37  |   50.90 /  47.67
+      photo side only                             64.93 /  71.96 /  76.89 /  54.43  |   50.78 /  45.59
+      description side only                       65.41 /  74.54 /  79.07 /  54.04  |   49.90 /  43.24
+      no learned attention (averages)             65.24 /  74.89 /  79.60 /  53.81  |   50.49 /  44.10
+      source dropout 0.5 instead of 0.0           65.57 /  72.49 /  76.95 /  56.94  |   50.97 /  47.41
+      matcher image features, not our encoder     65.16 /  74.27 /  79.53 /  49.99  |   50.08 /  41.14
+
+  RDE on ICFG-PEDES (visual similarity: matcher image features)
+    G1 source photo is the top-ranked photo of its person:  37.0% of descriptions (chance  5.0%;  n=19848)
+    G2 score gap, source minus the person's other photos (standardised): +1.153  (source higher in 95.8% of descriptions)
+    G3 source beats ANOTHER photo of the same person (chance 50%), by visual similarity of that photo to the source (374524 pairs):
+       most similar 10% (near-duplicates)   (similarity 0.81-1.00): source wins  66.3%   [same camera 59.3% of these]
+       next 15%                             (similarity 0.72-0.81): source wins  77.6%   [same camera 29.9% of these]
+       next 25%                             (similarity 0.59-0.72): source wins  85.6%   [same camera 18.1% of these]
+       least similar 50%                    (similarity -0.29-0.59): source wins  93.6%   [same camera  9.4% of these]
+       same camera as the source           : source wins  77.9%  (73538 pairs)
+       another camera                      : source wins  88.5%  (300986 pairs)
+    G4 control (n=19848): Rank-1 all 68.1 | source removed 61.3 (-6.7) | random other photo removed 67.7 (-0.3);  mAP 40.5 | 38.1 | 40.2
+    ablation on ICFG-PEDES (R1 / R5 / R10 / mAP official | R1 / mAP camera-removed test):
+      plain                                       68.05 /  82.59 /  87.56 /  40.51  |   52.12 /  33.08
+      full IER-L                                  68.93 /  74.59 /  78.64 /  59.80  |   53.79 /  49.99
+      photo side only                             68.48 /  74.73 /  79.52 /  56.91  |   53.67 /  47.95
+      description side only                       69.09 /  76.24 /  80.35 /  57.32  |   53.27 /  46.37
+      no learned attention (averages)             68.60 /  77.11 /  81.64 /  56.01  |   53.13 /  46.22
+      source dropout 0.5 instead of 0.0           68.94 /  74.94 /  79.06 /  59.69  |   53.89 /  49.98
+      matcher image features, not our encoder     68.89 /  76.72 /  81.52 /  52.05  |   53.27 /  43.16
+
+(time 6.7 min)

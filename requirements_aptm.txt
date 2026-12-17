@@ -1,0 +1,10 @@
+# Extra packages for tools/extract_aptm_scores.py only (the official APTM code), installed on top of requirements.txt.
+# We kept them in a separate virtual environment that shares the main environment's packages:
+#   python -m venv --system-site-packages <folder>
+#   <folder>\Scripts\activate            (Linux: source <folder>/bin/activate)
+#   pip install -r requirements_aptm.txt
+transformers==4.36.2
+tokenizers==0.15.2
+huggingface_hub==0.36.2
+safetensors==0.8.0
+timm==0.9.16
