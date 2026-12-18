@@ -1,4 +1,4 @@
-"""Comparison of IER-L with the lightweight re-rankers QE, k-reciprocal and BCF (official protocol).
+"""Comparison of IER-L with the training-free re-rankers QE, k-reciprocal and BCF (official protocol).
 
 Every re-ranker uses OUR identity encoder for image-image similarity, so only the way the evidence is used differs.
 Settings are chosen on validation with one rule for all methods (Rank-1 + 0.5 mAP); ICFG-PEDES reuses the RSTPReid

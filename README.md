@@ -1,12 +1,13 @@
-# IER-L: Lightweight Dual-Branch Identity Evidence Re-ranking for Text-to-Image Person Re-identification
+# IER-L: Beyond the Source Photo: Identity Evidence Re-ranking for Text-to-Image Person Re-identification
 
-Code for the paper *Lightweight Dual-Branch Identity Evidence Re-ranking for Text-to-Image Person
+Code for the paper *Beyond the Source Photo: Identity Evidence Re-ranking for Text-to-Image Person
 Re-identification* (under review). It contains
 
 * the **source-photo shortcut test** (Table 1): how much Rank-1 drops when the photo a description was written from
   is removed from the gallery, compared with removing another photo of the same person;
-* **IER-L**, a 330-parameter re-ranker that works on top of any frozen base retrieval model (IRRA, RDE, APTM). A
-  frozen identity encoder supplies image-image identity affinities; a photo-side attention branch pools the scores of
+* **IER-L**, a re-ranker with a 330-parameter trained head on top of a frozen base retrieval model (IRRA, RDE, APTM).
+  An identity encoder (CLIP ViT-B/16, about 86M parameters, fine-tuned once per dataset with re-ID training and then
+  frozen, run once per gallery image) supplies image-image identity affinities; a photo-side attention branch pools the scores of
   each candidate's look-alikes, a description-side branch pools its affinities to the top-ranked images, and a
   mixer turns this evidence into an additive score correction;
 * every baseline of the paper (QE, k-reciprocal encoding, GCR, BCF), all using the same identity encoder;

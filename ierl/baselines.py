@@ -1,4 +1,4 @@
-"""Lightweight re-ranking baselines that share the same image-image similarity (our identity encoder):
+"""Training-free re-ranking baselines that share the same image-image similarity (our identity encoder):
 
   query expansion (QE)   s'(t,g) = s(t,g) + a * sum_j w_j * A(j,g),  j = the description's top-k images
   k-reciprocal encoding  Zhong et al., CVPR 2017 (full gallery graph; leak-free, recomputed per protocol)

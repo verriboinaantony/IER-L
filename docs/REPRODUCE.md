@@ -29,7 +29,7 @@ ierl/                      the method, the baselines and every experiment (run a
   diverse_head.py          identity-diverse head of the balanced mode
   baselines.py             QE and k-reciprocal encoding (full gallery)
   graph_baselines.py       k-reciprocal encoding and GCR on each description's top-100
-  compare.py               BCF and the lightweight-baseline comparison
+  compare.py               BCF and the training-free baseline comparison
   fixed_ier.py             evidence terms with hand-set weights
   icfg_fixed.py, icfg_transfer.py   transfer of RSTPReid settings and modules to ICFG-PEDES
   gated_head.py            an exploratory variant (not in the paper); its helpers are imported by icfg_transfer.py
